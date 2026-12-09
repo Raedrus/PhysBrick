@@ -15,6 +15,17 @@ python3.11 -m venv .venv
 
 The authored example uses a synthetic two-body cantilever. The 2 cm case passes and the 4 cm case fails under the declared joint limits. It exercises the same equilibrium solver used during generation and needs no model weights, CAD downloads, or research data.
 
+## Run the bundled generator
+
+The model weights, adapter, checked recipe bank, and CAD and physics assets are tracked with Git LFS. From the repo root with Git LFS installed:
+
+```bash
+git lfs pull
+bash scripts/install_runtime.sh
+```
+
+See the [runtime guide](runtime_bundle/README.md) for CUDA setup, caption-to-CAD examples, and recipe modes. Transfer the BrickNet dataset separately for data-dependent training or evaluation.
+
 ## Where to develop
 
 | Area | Entry point |
@@ -31,7 +42,7 @@ The research launcher runs from the repo root and uses a Python 3.11 environment
 
 The frozen generator uses `dpop_mixed_mid` at update 150, with four proposal draws at the empty start and two on later steps.
 
-For caption generation, provision the BrickNet model snapshots, per-part colliders, and the required physical property tables. Catalogue mode uses attachment tables and joint profiles. Recipe retrieval also needs the checked procedure bank. To reproduce the frozen candidate, use its Mixed DPOP adapter with the registered BrickNet reference. Rendering and scoring require LDraw resources and the pinned visual model snapshots.
+The runtime bundle supplies the generator weights and the assets for catalogue search, recipe retrieval, and rendering. The [runtime guide](runtime_bundle/README.md#optional-visual-scoring) lists the public checkpoints for optional visual scoring.
 
 The confirmation runners expect the exact paths and hashes in [the frozen manifest](experiments/physbrick_week3/week3_common.py). Those inputs and the registered evaluation cohort belong to the research checkout. Use an authored or approved development fixture when testing changes in this repo. The CPU example above is the supported clean-clone check.
 

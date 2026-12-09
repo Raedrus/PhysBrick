@@ -1,0 +1,15 @@
+{
+  "repo_commit": "eaaf9d951cf96795b7021b501d054b6847621474",
+  "reference_models": {
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "kulits/BrickNet-0.6B-PT": "3f5470a0cc45ecf5646d0d4e350704c9dc7e1807",
+    "kulits/BrickNet-0.6B-SFT": "a8c1004355771819bcf9ff94de6ffbd075ce00bf"
+  },
+  "mixed_dpop_update": 150,
+  "mixed_dpop_sha256": "f644b9e4b41fc1a7b5af7aa0e5cd3e606f0e7f63997808b10f399f3afd814ee8",
+  "recipe_bank_sha256": "9dc53eb187716bf9ced0ed370f03b6d704a6b72e09704da7340eba0fd8fa4998",
+  "recipe_training_families": 183,
+  "one_placement_recipes": 1140,
+  "two_placement_recipes": 460,
+  "checker_profile_sha256": "14de7aa95e4c90dc6d50394c576f38988a68fd586d60822995bbc9ae2d1d14aa"
+}
