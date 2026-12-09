@@ -1,0 +1,2 @@
+export PYTHONPATH=src:experiments/two_step_selector:experiments/thesis_physics:experiments/goal_reuse_collection:experiments/pair_selector:experiments/feature_colour:experiments/pair_coverage
+export BRICKNET_DATA="$PWD/data/resources" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1

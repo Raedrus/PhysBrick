@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "e2brick-plus"
+version = "0.0.1"
+description = "E2-Brick+ staged backend and data-readiness checks"
+requires-python = ">=3.11"
+dependencies = ["bricknet==0.1.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/e2brick_plus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

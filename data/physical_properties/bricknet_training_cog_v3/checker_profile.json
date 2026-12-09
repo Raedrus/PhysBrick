@@ -1,0 +1,19 @@
+{
+  "name": "thesis_stud_static_training_parts",
+  "max_parts": 48,
+  "contact_tolerance_m": 1e-07,
+  "friction": 0.5,
+  "effective_density_kg_m3": 400.0,
+  "mass_registry": "data/physical_properties/catalog_masses_v2.json",
+  "mass_mode": "catalog_only",
+  "strength_scale": 1.0,
+  "shear_n": 0.2,
+  "pullout_n": 0.2,
+  "compression_n": 2.0,
+  "bend_nm": 0.001,
+  "twist_nm": 0.0005,
+  "gravity_m_s2": 9.81,
+  "per_solve_time_limit_s": 1.0,
+  "parameter_evidence": "Catalog-reported masses, CAD-estimated centres, uncalibrated connector capacities and friction.",
+  "com_registry": "data/physical_properties/bricknet_training_cog_v3/bricknet_cog.npz"
+}

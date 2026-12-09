@@ -1,0 +1,2 @@
+source experiments/caption_reversal/env.sh
+export PYTHONPATH="$PYTHONPATH:experiments/assembly_experience:experiments/assembly_planner:experiments/relational_assembly:experiments/component_policy"
