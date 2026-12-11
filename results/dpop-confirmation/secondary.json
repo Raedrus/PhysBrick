@@ -1,0 +1,1170 @@
+{
+  "arms": {
+    "retrieval_w4": {
+      "retrieval_one_step": {
+        "metrics": {
+          "draws": {
+            "mean": 27.680851063829788,
+            "numerator": 5204.0,
+            "denominator": 188.0
+          },
+          "placements": {
+            "mean": 32.0531914893617,
+            "numerator": 6026.0,
+            "denominator": 188.0
+          },
+          "checks": {
+            "mean": 9.388297872340425,
+            "numerator": 1765.0,
+            "denominator": 188.0
+          },
+          "seconds": {
+            "mean": 1.7490823927856833,
+            "numerator": 328.82748984370846,
+            "denominator": 188.0
+          },
+          "model_calls": {
+            "mean": 9.053191489361701,
+            "numerator": 1702.0,
+            "denominator": 188.0
+          },
+          "decoder_seconds": {
+            "mean": 1.5867828518583222,
+            "numerator": 298.31517614936456,
+            "denominator": 188.0
+          },
+          "geometry_calls": {
+            "mean": 32.0531914893617,
+            "numerator": 6026.0,
+            "denominator": 188.0
+          },
+          "all_prefix_pass": {
+            "mean": 0.9946808510638298,
+            "numerator": 187.0,
+            "denominator": 188.0
+          },
+          "empty_start": {
+            "mean": 0.005319148936170213,
+            "numerator": 1.0,
+            "denominator": 188.0
+          },
+          "second_piece": {
+            "mean": 0.9095744680851063,
+            "numerator": 171.0,
+            "denominator": 188.0
+          },
+          "checked_parts": {
+            "mean": 6.111702127659575,
+            "numerator": 1149.0,
+            "denominator": 188.0
+          },
+          "load_check_seconds": {
+            "mean": 0.08450680242280446,
+            "numerator": 15.887278855487239,
+            "denominator": 188.0
+          },
+          "rescue_commits": {
+            "mean": 0.25,
+            "numerator": 47.0,
+            "denominator": 188.0
+          },
+          "rotated_start_commits": {
+            "mean": 0.2127659574468085,
+            "numerator": 40.0,
+            "denominator": 188.0
+          },
+          "committed_retrieval": {
+            "mean": 0.005319148936170213,
+            "numerator": 1.0,
+            "denominator": 188.0
+          },
+          "pool_exhausted_count": {
+            "mean": 0.15425531914893617,
+            "numerator": 29.0,
+            "denominator": 188.0
+          },
+          "eos_rate": {
+            "mean": 0.2978723404255319,
+            "numerator": 56.0,
+            "denominator": 188.0
+          },
+          "early_eos_le4_count": {
+            "mean": 0.06382978723404255,
+            "numerator": 12.0,
+            "denominator": 188.0
+          },
+          "equilibrium_failure_rate": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 187.0
+          },
+          "draws_per_part": {
+            "mean": 4.529155787641427,
+            "numerator": 5204.0,
+            "denominator": 1149.0
+          },
+          "placements_per_part": {
+            "mean": 5.244560487380331,
+            "numerator": 6026.0,
+            "denominator": 1149.0
+          },
+          "checks_per_part": {
+            "mean": 1.536118363794604,
+            "numerator": 1765.0,
+            "denominator": 1149.0
+          },
+          "raw_siglip": {
+            "mean": 0.6022878068802419,
+            "numerator": 113.23010769348548,
+            "denominator": 188.0
+          },
+          "raw_siglip_available": {
+            "mean": 0.6055085972913662,
+            "numerator": 113.23010769348548,
+            "denominator": 187.0
+          },
+          "checked_siglip": {
+            "mean": 0.6022878068802419,
+            "numerator": 113.23010769348548,
+            "denominator": 188.0
+          },
+          "raw_vqa": {
+            "mean": 0.435547078067952,
+            "numerator": 81.88285067677498,
+            "denominator": 188.0
+          },
+          "raw_vqa_available": {
+            "mean": 0.4378762068276737,
+            "numerator": 81.88285067677498,
+            "denominator": 187.0
+          },
+          "checked_vqa": {
+            "mean": 0.435547078067952,
+            "numerator": 81.88285067677498,
+            "denominator": 188.0
+          },
+          "raw_dino": {
+            "mean": 0.5110135409346921,
+            "numerator": 96.0705456957221,
+            "denominator": 188.0
+          },
+          "raw_dino_available": {
+            "mean": 0.5489745468326978,
+            "numerator": 96.0705456957221,
+            "denominator": 175.0
+          },
+          "checked_dino": {
+            "mean": 0.5110135409346921,
+            "numerator": 96.0705456957221,
+            "denominator": 188.0
+          },
+          "first_proposal_geom_pass": {
+            "mean": 0.792604501607717,
+            "numerator": 986.0,
+            "denominator": 1244.0
+          },
+          "first_proposal_eq_pass": {
+            "mean": 0.8225152129817445,
+            "numerator": 811.0,
+            "denominator": 986.0
+          },
+          "first_proposal_overall_pass": {
+            "mean": 0.6519292604501608,
+            "numerator": 811.0,
+            "denominator": 1244.0
+          }
+        },
+        "offline_audit": {
+          "PASS": 187,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "EMPTY": 1
+        },
+        "offline_costs": {
+          "offline_mechanics_geometry_calls": 1149,
+          "offline_mechanics_checks": 1149,
+          "offline_mechanics_seconds": 13.108576257771347,
+          "offline_geometry_calls": 0,
+          "offline_geometry_seconds": 0.0
+        }
+      },
+      "retrieval_sequence": {
+        "metrics": {
+          "draws": {
+            "mean": 27.70212765957447,
+            "numerator": 5208.0,
+            "denominator": 188.0
+          },
+          "placements": {
+            "mean": 31.930851063829788,
+            "numerator": 6003.0,
+            "denominator": 188.0
+          },
+          "checks": {
+            "mean": 9.388297872340425,
+            "numerator": 1765.0,
+            "denominator": 188.0
+          },
+          "seconds": {
+            "mean": 1.7566861744085822,
+            "numerator": 330.25700078881346,
+            "denominator": 188.0
+          },
+          "model_calls": {
+            "mean": 9.23404255319149,
+            "numerator": 1736.0,
+            "denominator": 188.0
+          },
+          "decoder_seconds": {
+            "mean": 1.5901202377113959,
+            "numerator": 298.94260468974244,
+            "denominator": 188.0
+          },
+          "geometry_calls": {
+            "mean": 31.930851063829788,
+            "numerator": 6003.0,
+            "denominator": 188.0
+          },
+          "all_prefix_pass": {
+            "mean": 0.9946808510638298,
+            "numerator": 187.0,
+            "denominator": 188.0
+          },
+          "empty_start": {
+            "mean": 0.005319148936170213,
+            "numerator": 1.0,
+            "denominator": 188.0
+          },
+          "second_piece": {
+            "mean": 0.9095744680851063,
+            "numerator": 171.0,
+            "denominator": 188.0
+          },
+          "checked_parts": {
+            "mean": 6.122340425531915,
+            "numerator": 1151.0,
+            "denominator": 188.0
+          },
+          "load_check_seconds": {
+            "mean": 0.08669368366579565,
+            "numerator": 16.298412529169582,
+            "denominator": 188.0
+          },
+          "rescue_commits": {
+            "mean": 0.24468085106382978,
+            "numerator": 46.0,
+            "denominator": 188.0
+          },
+          "rotated_start_commits": {
+            "mean": 0.2127659574468085,
+            "numerator": 40.0,
+            "denominator": 188.0
+          },
+          "committed_retrieval": {
+            "mean": 0.010638297872340425,
+            "numerator": 2.0,
+            "denominator": 188.0
+          },
+          "pool_exhausted_count": {
+            "mean": 0.1595744680851064,
+            "numerator": 30.0,
+            "denominator": 188.0
+          },
+          "eos_rate": {
+            "mean": 0.2978723404255319,
+            "numerator": 56.0,
+            "denominator": 188.0
+          },
+          "early_eos_le4_count": {
+            "mean": 0.06382978723404255,
+            "numerator": 12.0,
+            "denominator": 188.0
+          },
+          "equilibrium_failure_rate": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 187.0
+          },
+          "draws_per_part": {
+            "mean": 4.524761077324066,
+            "numerator": 5208.0,
+            "denominator": 1151.0
+          },
+          "placements_per_part": {
+            "mean": 5.215464813205908,
+            "numerator": 6003.0,
+            "denominator": 1151.0
+          },
+          "checks_per_part": {
+            "mean": 1.533449174630756,
+            "numerator": 1765.0,
+            "denominator": 1151.0
+          },
+          "raw_siglip": {
+            "mean": 0.6021857348078482,
+            "numerator": 113.21091814387546,
+            "denominator": 188.0
+          },
+          "raw_siglip_available": {
+            "mean": 0.6054059793790132,
+            "numerator": 113.21091814387546,
+            "denominator": 187.0
+          },
+          "checked_siglip": {
+            "mean": 0.6021857348078482,
+            "numerator": 113.21091814387546,
+            "denominator": 188.0
+          },
+          "raw_vqa": {
+            "mean": 0.4363525245100894,
+            "numerator": 82.0342746078968,
+            "denominator": 188.0
+          },
+          "raw_vqa_available": {
+            "mean": 0.4386859604700364,
+            "numerator": 82.0342746078968,
+            "denominator": 187.0
+          },
+          "checked_vqa": {
+            "mean": 0.4363525245100894,
+            "numerator": 82.0342746078968,
+            "denominator": 188.0
+          },
+          "raw_dino": {
+            "mean": 0.5108640390904026,
+            "numerator": 96.04243934899569,
+            "denominator": 188.0
+          },
+          "raw_dino_available": {
+            "mean": 0.5488139391371182,
+            "numerator": 96.04243934899569,
+            "denominator": 175.0
+          },
+          "checked_dino": {
+            "mean": 0.5108640390904026,
+            "numerator": 96.04243934899569,
+            "denominator": 188.0
+          },
+          "first_proposal_geom_pass": {
+            "mean": 0.793574297188755,
+            "numerator": 988.0,
+            "denominator": 1245.0
+          },
+          "first_proposal_eq_pass": {
+            "mean": 0.8228744939271255,
+            "numerator": 813.0,
+            "denominator": 988.0
+          },
+          "first_proposal_overall_pass": {
+            "mean": 0.653012048192771,
+            "numerator": 813.0,
+            "denominator": 1245.0
+          }
+        },
+        "offline_audit": {
+          "PASS": 187,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "EMPTY": 1
+        },
+        "offline_costs": {
+          "offline_mechanics_geometry_calls": 1151,
+          "offline_mechanics_checks": 1151,
+          "offline_mechanics_seconds": 12.891203790612053,
+          "offline_geometry_calls": 0,
+          "offline_geometry_seconds": 0.0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "retrieval_one_step_minus_retrieval_off": {
+      "draws": {
+        "delta": 0.12765957446808684,
+        "interval": [
+          -0.12765957446808684,
+          0.4893617021276597
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": 0.15425531914893398,
+        "interval": [
+          -0.010638297872340274,
+          0.29787234042553123
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": 0.03723404255319096,
+        "interval": [
+          -0.0425531914893611,
+          0.14361702127659726
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": 0.031945115187207884,
+        "interval": [
+          0.009756694804402428,
+          0.05715570423161168
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "model_calls": {
+        "delta": 2.164893617021276,
+        "interval": [
+          1.7606382978723403,
+          2.569148936170212
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "decoder_seconds": {
+        "delta": 0.003762447485450293,
+        "interval": [
+          -0.014709885679381862,
+          0.02537959232166892
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "geometry_calls": {
+        "delta": 0.15425531914893398,
+        "interval": [
+          -0.010638297872340274,
+          0.29787234042553123
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "empty_start": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "second_piece": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_parts": {
+        "delta": 0.026595744680851574,
+        "interval": [
+          -0.042553191489361986,
+          0.1170212765957439
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "load_check_seconds": {
+        "delta": 7.340179457815399e-05,
+        "interval": [
+          -0.005551901400828317,
+          0.006420337751780536
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "rescue_commits": {
+        "delta": -0.015957446808510634,
+        "interval": [
+          -0.03723404255319146,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "rotated_start_commits": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "committed_retrieval": {
+        "delta": 0.005319148936170213,
+        "interval": [
+          0.0,
+          0.015957446808510637
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "pool_exhausted_count": {
+        "delta": -0.0053191489361702204,
+        "interval": [
+          -0.01595744680851066,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "eos_rate": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "early_eos_le4_count": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "equilibrium_failure_rate": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws_per_part": {
+        "delta": 0.001183759669398654,
+        "interval": [
+          -0.008827124355639681,
+          0.012237872280852312
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": 0.0024276202474631248,
+        "interval": [
+          -0.09070828092556299,
+          0.0740647262320738
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": -0.0005949229186825722,
+        "interval": [
+          -0.01283363948652545,
+          0.008646029877281507
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_siglip": {
+        "delta": 0.0022753935331070174,
+        "interval": [
+          -9.30563055192401e-05,
+          0.005310308570344649
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_siglip_available": {
+        "delta": 0.002287561412963268,
+        "interval": [
+          -9.412002675237004e-05,
+          0.005342159618405562
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": 0.0022753935331070174,
+        "interval": [
+          -9.30563055192401e-05,
+          0.005310308570344649
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_vqa": {
+        "delta": -0.00029501613685267714,
+        "interval": [
+          -0.002706016904298003,
+          0.0021834683138877153
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_vqa_available": {
+        "delta": -0.000296593763252917,
+        "interval": [
+          -0.002711890028428007,
+          0.0021909425672706723
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_vqa": {
+        "delta": -0.00029501613685267714,
+        "interval": [
+          -0.002706016904298003,
+          0.0021834683138877153
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_dino": {
+        "delta": 0.0004614192120573346,
+        "interval": [
+          -0.000472268210525828,
+          0.0016703891884931646
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_dino_available": {
+        "delta": 0.0004956960678100808,
+        "interval": [
+          -0.0005088547477238386,
+          0.0017868583092098013
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": 0.0004614192120573346,
+        "interval": [
+          -0.000472268210525828,
+          0.0016703891884931646
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_geom_pass": {
+        "delta": 0.0001973933686216789,
+        "interval": [
+          -0.0030968265020855897,
+          0.004370166244058951
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": 0.0019239795464742748,
+        "interval": [
+          -0.0008598510069798421,
+          0.0053960053910375744
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": 0.001686934117365868,
+        "interval": [
+          -0.0021864887603255416,
+          0.007114679778082438
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    },
+    "retrieval_sequence_minus_retrieval_off": {
+      "draws": {
+        "delta": 0.1489361702127674,
+        "interval": [
+          -0.1063829787234063,
+          0.5106382978723403
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": 0.03191489361702082,
+        "interval": [
+          -0.13297872340425698,
+          0.1648936170212778
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": 0.03723404255319096,
+        "interval": [
+          -0.03191489361702082,
+          0.13829787234042712
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": 0.03954889681010676,
+        "interval": [
+          0.018089063118485765,
+          0.06551822400246265
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "model_calls": {
+        "delta": 2.3457446808510642,
+        "interval": [
+          1.8989361702127665,
+          2.792553191489362
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "decoder_seconds": {
+        "delta": 0.007099833338523931,
+        "interval": [
+          -0.011616632998629856,
+          0.03009570071212417
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "geometry_calls": {
+        "delta": 0.03191489361702082,
+        "interval": [
+          -0.13297872340425698,
+          0.1648936170212778
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "empty_start": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "second_piece": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_parts": {
+        "delta": 0.03723404255319185,
+        "interval": [
+          -0.026595744680850686,
+          0.12234042553191493
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "load_check_seconds": {
+        "delta": 0.0022602830375693383,
+        "interval": [
+          -0.002477902505346177,
+          0.010235826427169928
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "rescue_commits": {
+        "delta": -0.021276595744680854,
+        "interval": [
+          -0.04255319148936171,
+          -0.005319148936170193
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "rotated_start_commits": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "committed_retrieval": {
+        "delta": 0.010638297872340425,
+        "interval": [
+          0.0,
+          0.026595744680851064
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "pool_exhausted_count": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "eos_rate": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "early_eos_le4_count": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "equilibrium_failure_rate": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws_per_part": {
+        "delta": -0.003210950647962285,
+        "interval": [
+          -0.01579658816502023,
+          0.009185033758005738
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": -0.0266680539269597,
+        "interval": [
+          -0.11743510995688215,
+          0.04112059366638105
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": -0.0032641120825307457,
+        "interval": [
+          -0.015129758497677198,
+          0.004193846559770131
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_siglip": {
+        "delta": 0.002173321460713362,
+        "interval": [
+          -0.00019105039754363506,
+          0.0051840014132612825
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_siglip_available": {
+        "delta": 0.00218494350061027,
+        "interval": [
+          -0.00019209787356030126,
+          0.005213053070057555
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": 0.002173321460713362,
+        "interval": [
+          -0.00019105039754363506,
+          0.0051840014132612825
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_vqa": {
+        "delta": 0.0005104303052846926,
+        "interval": [
+          -0.00160480687776183,
+          0.002792163232237385
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_vqa_available": {
+        "delta": 0.0005131598791097702,
+        "interval": [
+          -0.0016156418759053742,
+          0.0028016291725583274
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_vqa": {
+        "delta": 0.0005104303052846926,
+        "interval": [
+          -0.00160480687776183,
+          0.002792163232237385
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_dino": {
+        "delta": 0.0003119173677678111,
+        "interval": [
+          -0.0005622119345563559,
+          0.0014691765023831071
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "raw_dino_available": {
+        "delta": 0.0003350883722305076,
+        "interval": [
+          -0.0006101461104984496,
+          0.001576840500939014
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": 0.0003119173677678111,
+        "interval": [
+          -0.0005622119345563559,
+          0.0014691765023831071
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_geom_pass": {
+        "delta": 0.0011671889496597254,
+        "interval": [
+          -0.0011356771625392447,
+          0.004832440462891104
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": 0.0022832604918553434,
+        "interval": [
+          -0.0003710293360943695,
+          0.0057297078785399705
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": 0.0027697218599761486,
+        "interval": [
+          -0.0008014446211594971,
+          0.008149044452985893
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    }
+  },
+  "physics_sensitivity": {
+    "physbrick_w4/base_ref": {
+      "strength=0.5,friction=0.5": {
+        "PASS": 174,
+        "FAIL": 1,
+        "UNKNOWN": 7,
+        "EMPTY": 6
+      },
+      "strength=1,friction=0.5": {
+        "PASS": 182,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "EMPTY": 6
+      },
+      "strength=1.5,friction=0.5": {
+        "PASS": 177,
+        "FAIL": 0,
+        "UNKNOWN": 5,
+        "EMPTY": 6
+      },
+      "strength=1,friction=0.25": {
+        "PASS": 179,
+        "FAIL": 0,
+        "UNKNOWN": 3,
+        "EMPTY": 6
+      },
+      "strength=1,friction=0.75": {
+        "PASS": 177,
+        "FAIL": 0,
+        "UNKNOWN": 5,
+        "EMPTY": 6
+      }
+    },
+    "physbrick_w4/dpop_mixed_mid": {
+      "strength=0.5,friction=0.5": {
+        "PASS": 181,
+        "FAIL": 1,
+        "UNKNOWN": 5,
+        "EMPTY": 1
+      },
+      "strength=1,friction=0.5": {
+        "PASS": 187,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "EMPTY": 1
+      },
+      "strength=1.5,friction=0.5": {
+        "PASS": 183,
+        "FAIL": 0,
+        "UNKNOWN": 4,
+        "EMPTY": 1
+      },
+      "strength=1,friction=0.25": {
+        "PASS": 179,
+        "FAIL": 1,
+        "UNKNOWN": 7,
+        "EMPTY": 1
+      },
+      "strength=1,friction=0.75": {
+        "PASS": 179,
+        "FAIL": 0,
+        "UNKNOWN": 8,
+        "EMPTY": 1
+      }
+    },
+    "physbrick_w4r2/base_ref": {
+      "strength=0.5,friction=0.5": {
+        "PASS": 181,
+        "FAIL": 1,
+        "UNKNOWN": 0,
+        "EMPTY": 6
+      },
+      "strength=1,friction=0.5": {
+        "PASS": 182,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "EMPTY": 6
+      },
+      "strength=1.5,friction=0.5": {
+        "PASS": 182,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "EMPTY": 6
+      },
+      "strength=1,friction=0.25": {
+        "PASS": 176,
+        "FAIL": 0,
+        "UNKNOWN": 6,
+        "EMPTY": 6
+      },
+      "strength=1,friction=0.75": {
+        "PASS": 180,
+        "FAIL": 0,
+        "UNKNOWN": 2,
+        "EMPTY": 6
+      }
+    },
+    "physbrick_w4r2/dpop_mixed_mid": {
+      "strength=0.5,friction=0.5": {
+        "PASS": 183,
+        "FAIL": 0,
+        "UNKNOWN": 4,
+        "EMPTY": 1
+      },
+      "strength=1,friction=0.5": {
+        "PASS": 187,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "EMPTY": 1
+      },
+      "strength=1.5,friction=0.5": {
+        "PASS": 183,
+        "FAIL": 0,
+        "UNKNOWN": 4,
+        "EMPTY": 1
+      },
+      "strength=1,friction=0.25": {
+        "PASS": 180,
+        "FAIL": 0,
+        "UNKNOWN": 7,
+        "EMPTY": 1
+      },
+      "strength=1,friction=0.75": {
+        "PASS": 179,
+        "FAIL": 0,
+        "UNKNOWN": 8,
+        "EMPTY": 1
+      }
+    },
+    "geom_only_w4/base_ref": {
+      "strength=0.5,friction=0.5": {
+        "PASS": 35,
+        "FAIL": 88,
+        "UNKNOWN": 65,
+        "EMPTY": 0
+      },
+      "strength=1,friction=0.5": {
+        "PASS": 36,
+        "FAIL": 88,
+        "UNKNOWN": 64,
+        "EMPTY": 0
+      },
+      "strength=1.5,friction=0.5": {
+        "PASS": 36,
+        "FAIL": 88,
+        "UNKNOWN": 64,
+        "EMPTY": 0
+      },
+      "strength=1,friction=0.25": {
+        "PASS": 37,
+        "FAIL": 87,
+        "UNKNOWN": 64,
+        "EMPTY": 0
+      },
+      "strength=1,friction=0.75": {
+        "PASS": 37,
+        "FAIL": 86,
+        "UNKNOWN": 65,
+        "EMPTY": 0
+      }
+    }
+  },
+  "visual_exports": {
+    "blinded_families": 20,
+    "blinded_rows": 100,
+    "qualifying_contrasts": 40,
+    "exported_contrasts": 4
+  },
+  "runs": {
+    "retrieval": 376,
+    "root_routing": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "official_prompts": 512,
+  "eligible_prompts": 278,
+  "prompts_attempted": 278,
+  "prompts_accepted": 278,
+  "first_draw_accepted": 264,
+  "parse_retries_exhausted": 0,
+  "total_generation_draws": 293,
+  "accepted_token_cap": 0,
+  "checker_scored": 278,
+  "missing_checker_meshes": 0,
+  "generated_parts_scored": 11610,
+  "invalid_placements": 3144,
+  "pooled_collision_rate": 0.27080103359173124,
+  "mean_per_build_collision_rate": 0.2200354880566309,
+  "collision_free_builds": 48,
+  "median_collision_free_prefix": 11.0,
+  "median_generated_parts": 34.0,
+  "median_reference_parts": 34.5,
+  "rendered_prompts": 278,
+  "metric_prompt_count": {
+    "vqascore": 278,
+    "pe": 278,
+    "siglip2": 278
+  },
+  "vqascore": 0.43838489795401486,
+  "pe": 0.2745141777203237,
+  "siglip2": 0.5842937280377039,
+  "paper_table3_4b": {
+    "pooled_collision_rate": 0.239,
+    "vqascore": 0.615,
+    "pe": 0.283,
+    "siglip2": 0.639
+  }
+}

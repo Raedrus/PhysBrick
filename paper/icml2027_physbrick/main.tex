@@ -1,0 +1,417 @@
+%%%%%%%% ICML 2027 SUBMISSION DRAFT %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+% Recommended packages from the ICML 2027 template:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Initial blind submission for review:
+\usepackage{icml2027}
+
+% Standard math and diagram packages:
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\usepackage[capitalize,noabbrev]{cleveref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\method}{\textsc{PhysBrick}}
+\newcommand{\cmark}{\checkmark}
+\newcommand{\xmark}{$\times$}
+
+% Short running title for header:
+\icmltitlerunning{PhysBrick}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{PhysBrick: Physics-Verified Autoregressive Assembly Generation via Load-Constrained Decoding and Physics Preference Alignment}
+
+  % Author info is automatically anonymized by \usepackage{icml2027}.
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Author}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anonymous@example.edu}
+
+  \icmlkeywords{Autoregressive 3D Assembly, Constrained Decoding, Physical Stability, Direct Preference Optimization, LEGO Generation, ICML}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ABSTRACT (ICML 2027: single paragraph, 4--6 sentences)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+A collision-free brick assembly can lose support when a later part is placed. Existing text-to-brick generators handle either physically checked grid bricks or a broader set of parts with typed connectors and geometric checks. We present \method{}, which checks static equilibrium at every installed prefix of an articulated assembly. A native-first controller uses the verifier to accept or repair placements, and Physics-DPOP uses verified preference pairs to adapt the generator. On a frozen confirmation of 94 BrickNet families and two seeds, the adapted policy with narrower continuation search reduced draws, placements, mechanics checks, and generation time relative to the wider reference policy. It reduced mean online time by $0.495$\,s and checks by $2.31$ per build, with $187/188$ versus $182/188$ nominal all-prefix passes. The difference in load-qualified VQAScore was $+0.0113$ (95\% CI $[-0.0269, +0.0502]$), leaving matched caption quality inconclusive at the prespecified margin.
+
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SECTION 1: INTRODUCTION
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+
+Text-conditioned 3D assembly generation translates a natural-language specification into an ordered program of parts and connections. The order matters because each intermediate assembly has to support its own weight. In an archived support-and-panel fixture, a $2\times4$ and a $1\times8$ support both stand on their own. The same reinforced panel fits at the same world pose on either support. Under the same nominal load model, the narrower support fails equilibrium after the panel is attached, while the longer support passes. This fixed-offer replay isolates the effect of the earlier support choice.
+
+\citet{pun2025brickgpt} coupled autoregressive generation with stability analysis \citep{liu2024stablelego} and rollback for grid-aligned bricks. \citet{kulits2026bricknet} extended this representation to $9{,}743$ real-world LDraw part IDs and five connector families. BriConstrain \citep{magar2026briconstrain} constrains attachment tokens using the current assembly and a geometric placement oracle. This prevents many invalid placements. The articulated setting also requires checking whether compatible connections can transmit the forces and moments imposed by the entire assembly. In a supplied-prefix diagnostic, $32$ of $70$ collision-free branches failed nominal equilibrium, $16$ were indeterminate, and $22$ passed.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black!75, rounded corners=3pt, align=center, minimum height=1.03cm, inner sep=4pt, line width=0.6pt},
+  graybox/.style={box, fill=gray!8},
+  bluebox/.style={box, fill=blue!7, draw=blue!55!black},
+  greenbox/.style={box, fill=teal!8, draw=teal!55!black},
+  amberbox/.style={box, fill=orange!9, draw=orange!60!black},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.72pt, draw=black!75}
+]
+  \node[graybox, text width=2.62cm] (state) {\textbf{Caption and prefix}\\$c, a_{1:t-1}$};
+  \node[bluebox, right=0.48cm of state, text width=3.24cm] (native) {\textbf{BrickNet proposals}\\ {\scriptsize Complete native actions}};
+  \node[greenbox, right=0.48cm of native, text width=3.46cm] (gate) {\textbf{Prefix verifier}\\ {\scriptsize Geometry, then equilibrium}};
+  \node[graybox, right=0.48cm of gate, text width=3.45cm] (accept) {\textbf{Commit checked offer}\\ {\scriptsize Update prefix and posed graph}};
+  \node[amberbox, below=0.83cm of gate, text width=4.05cm] (recover) {\textbf{Bounded recovery}\\ {\scriptsize Root-frame probes, catalog offers}};
+  \node[bluebox, anchor=west, text width=5.7cm] (fit) at ([yshift=-2.65cm]state.south west)
+    {\textbf{Physics-DPOP training}\\{\scriptsize Fit and merge a LoRA adapter}};
+  \node[greenbox, anchor=east, text width=6.65cm] (pairs) at ([yshift=-2.65cm]accept.south east)
+    {\textbf{Verified preference pairs on TRAIN}\\{\scriptsize Passing placement $y^+$ and rejected placement $y^-$}};
+  \draw[arr] (state) -- (native);
+  \draw[arr] (native) -- (gate);
+  \draw[arr] (gate) -- (accept);
+  \draw[arr] ([xshift=-7mm]gate.south) -- node[left,font=\scriptsize]{slate fails} ([xshift=-7mm]recover.north);
+  \draw[arr] ([xshift=7mm]recover.north) -- node[right,font=\scriptsize]{new offer} ([xshift=7mm]gate.south);
+  \draw[arr] (accept.north) -- ++(0,0.40) -| node[pos=0.5,above,font=\scriptsize]{next step} (state.north);
+  \draw[arr,draw=blue!65!black,dashed] (fit.north -| native.south) -- (native.south);
+  \draw[arr,draw=blue!65!black,dashed] (pairs.west) -- (fit.east);
+\end{tikzpicture}
+\caption{\textbf{PhysBrick generation and training.} Starting from an empty prefix, the controller checks complete native actions and retries a bounded menu when the slate is exhausted. A checked lookahead can extend an offer to two placements before either is committed. Training reuses verifier decisions on a separate TRAIN cohort to construct preference pairs. The dashed path shows how the fitted adapter enters generation.}
+\label{fig:overview}
+\end{figure*}
+
+\method{} combines three components (\Cref{fig:overview}). First, an articulated verifier checks wrench balance at every installed prefix. The solver uses CAD-derived centers of gravity, catalogued masses, unilateral floor contacts, and nominal capacity constraints for five connector families. Second, a bounded controller tests complete native proposals before looking up alternative attachments. Early floor failures can trigger a change in the starting frame. Third, Physics-DPOP fits a low-rank adapter on passing and failing actions sampled at the same training prefix. Together, these components test whether load-aware search and policy alignment can reduce the cost of generating verified assemblies.
+
+We evaluate the verifier, the controller, and the learned policy with matched controls. A geometry-only control measures how often collision-free assemblies fail load checks. A policy-by-width factorial separates the effect of changing the proposal distribution from the effect of using fewer continuation draws. A separate same-policy comparison tests whether offering retrieved procedures yields a further benefit. The primary result is a reduction in online generation cost with higher nominal all-prefix pass on the 94-family confirmation. The confidence interval for matched caption quality crosses the prespecified margin.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Autoregressive and Procedural Brick Assembly Generation}
+Early brick-generation pipelines convert a target 3D mesh into discrete block layouts via voxelization, brick merging, and post-hoc structural refinement \citep{testuz2013constructable,luo2015legolization}.
+Subsequent learning-based approaches formulate assembly directly over graphs, images, or sequential actions, including deep graph generation \citep{thompson2020generativelego}, image-to-brick translation \citep{lennon2021image2lego}, reinforcement learning with learned action validity filters \citep{chung2021brickbybrick}, and budget-aware constraint satisfaction \citep{ahn2024budgetaware}.
+In parallel, procedural shape synthesis demonstrates that representing 3D structures as executable programs with reusable macros captures hierarchical geometric regularity \citep{jones2020shapeassembly,jones2021shapemod}.
+
+Recent work leverages large language models as autoregressive assembly generators.
+BrickGPT \citep{pun2025brickgpt} generates text-conditioned cuboid brick sequences with collision rejection and post-hoc stability rollback.
+LEGO-Maker \citep{ge2025legomaker} adds compact tokenization and multi-token prediction for image-conditioned builds, while LegoACE \citep{xu2025legoace} and BrickAnything \citep{ni2026brickanything} integrate preference optimization and geometry conditioning with structure-aware tokenization.
+Most closely related to our representation, BrickNet \citep{kulits2026bricknet} expands autoregressive assembly from a handful of grid bricks to nearly $10{,}000$ LDraw part IDs connected via explicit typed ports (studs, axles, hinges, ball joints, and fixed mates); \citet{kulits2026brickflow} further apply connectivity-guided $\mathrm{SE}(3)$ flow matching to single-image brick reconstruction.
+However, BrickNet trains purely on graph connectivity without modeling gravity, floor support, or connector load limits.
+
+\subsection{Structural Stability Analysis and Robotic Assembly}
+Ensuring that a generated assembly is physically buildable requires reasoning beyond mesh intersection.
+Legolization \citep{luo2015legolization} introduced force-based structural optimization for stud-connected sculptures, and StableLego \citep{liu2024stablelego} formulated convex force-balance stability verification for block stacks, later adopted inside BrickGPT \citep{pun2025brickgpt} and bimanual robotic execution in Prompt-to-Product \citep{liu2025prompttoproduct}.
+In the diverse-part setting, BrickBench \citep{kulits2026brickbench} evaluates geometric buildability across agentic brick-design workflows while explicitly noting connector load strength as an open limitation, and BrickWright \citep{pun2026brickwright} pairs coding agents with feasibility feedback.
+Broader physics-based assembly planning studies disassembly-guided sequencing and manual-to-plan translation \citep{tian2022assemble,wang2022visualmanual,walsman2022breakmake,walsman2024owninstructions}.
+Our verifier bridges StableLego-style equilibrium analysis with BrickNet's articulated connector grammar: it evaluates full-prefix wrench balance under unilateral ground friction, CAD-derived centers of gravity, and joint-specific degrees of freedom and load envelopes across all five connector families.
+
+\subsection{Constrained Decoding and Learning from Verifiable Feedback}
+To curb autoregressive failure at inference time, BriConstrain \citep{magar2026briconstrain} precomputes a geometric attachment oracle combining catalog enumeration with observed training poses, dynamically masking colliding attachment tokens and vetoing hosts with no valid placements.
+BriConstrain enumerates how a model-selected part can attach to a selected host, filters attachments against the current assembly, and constrains the remaining attachment tokens. Its parent veto can avoid hosts with no surviving attachment. We use geometry as the first gate of a per-prefix load check and preserve complete native actions before invoking catalog recovery. Our matched geometry-only arm uses the same PhysBrick controller with online equilibrium disabled.
+We follow BriConstrain's two-view visual evaluation with SigLIP~2 \citep{tschannen2025siglip2}, VQAScore \citep{lin2024vqascore,wang2024qwen2vl}, and reference DINOv2 \citep{oquab2024dinov2}. We also report load-qualified scores, which assign zero credit when independent replay cannot certify every installed prefix.
+
+At training time, parameter-efficient adaptation via LoRA \citep{hu2022lora} on Qwen-family backbones \citep{yang2025qwen3} and preference alignment via Direct Preference Optimization (DPO) \citep{rafailov2023dpo} provide lightweight mechanisms to align autoregressive generators with non-differentiable feedback, while DPO-Positive (DPOP) \citep{pal2024dpop} prevents likelihood displacement on preferred completions with short edit distance.
+In brick generation, STABLE \citep{xu2026stable} applies reinforcement learning with collision, connectivity, and interlocking rewards on grid bricks to enable rollback-free inference, while LegoACE \citep{xu2025legoace} and BrickAnything \citep{ni2026brickanything} incorporate preference optimization.
+\citet{yuan2026pvpo} similarly identify physics-only reward hacking in post-trained grid LEGO generators and couple physical feasibility with voxel-space geometric rewards.
+\method{} trains on articulated equilibrium and floor-clearance search traces. The geometry-negative DPOP control shares the preferred-action qualification, loss and training schedule, and uses geometry failures as rejected actions. We also study a separate on-policy distillation pilot. While self-distillation can use a decoder conditioned on privileged context as its teacher \citep{zhao2026selfdistilled}, our pilot computes a token-level teacher from mechanical verdicts and bounded follow-up checks.
+
+\subsection{Experience Reuse versus Parametric Policy Alignment}
+Reusing verified prior solutions is a classic strategy in robotic motion planning \citep{berenson2012lightning,pairet2021ert}, skill transfer for robotic assembly \citep{guo2025srsa}, procedural macro discovery \citep{jones2021shapemod}, and executable agent libraries \citep{liang2023code,wang2023voyager}.
+Our retrieval route offers a remapped native action or a short sequence from a bank of previously checked builds. It checks the receiving assembly and can defer. This changes the candidates that the controller can try. Physics-DPOP instead changes the proposal distribution by fitting an adapter offline. A same-policy comparison on the held-out families measures the incremental effect of enabling the bank.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SECTION 3: PROBLEM FORMULATION AND ARTICULATED PHYSICS VERIFIER
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problem Formulation and Articulated Physics Verifier}
+\label{sec:verifier}
+
+\subsection{Autoregressive Articulated Assembly State}
+Given a natural-language caption $c$, an autoregressive generator $\pi_\theta$ emits a discrete BrickNet program $a_{1:T} = (a_1, \dots, a_T)$ followed by an end-of-sequence token \textsc{eos}.
+Action $a_1$ specifies a root part mould and color; each subsequent action $a_t$ ($t \ge 2$) specifies a child part mould, color, host part index $u \in \{1,\dots,t{-}1\}$, host connector port, child connector port, and the discrete rotation, slide, or joint parameters required by that connector type.
+Applying $a_{1:t}$ yields a posed assembly $G_t=(V_t,E_t,T_t,C_t)$. Here $V_t$ is the ordered set of parts, $E_t$ contains engaged stud, axle, hinge, ball, and fixed connections, $T_t$ contains the reconstructed rigid poses, and $C_t$ contains floor contacts and detected incidental contacts between parts. For each tested root orientation $\mathbf{R}_0$, the frozen controller seats the root once and fixes the corresponding translation. The mechanics solver converts the LDraw poses to meters in a $+Z$-up frame with support plane $z=0$.
+
+A build sequence $a_{1:T}$ is \textbf{all-prefix physically valid} iff for every prefix $k \in \{1, \dots, T\}$:
+(i)~$G_k$ parses cleanly, satisfies typed port compatibility, passes the configured pairwise collision check, and clears the build plane ($z \ge 0$ within the prescribed tolerance); and
+(ii)~$G_k$ admits a static wrench equilibrium under gravity $\mathbf{g} = (0, 0, -9.81)^\top\,\mathrm{m/s}^2$.
+Checking every installed prefix constrains intermediate states in the modeled assembly pose. These certificates concern static equilibrium under the specified contacts and capacities. They leave the released pose and insertion motion as separate checks.
+
+\subsection{CAD Physical Properties and Conservative \textsc{unknown} Accounting}
+Articulated equilibrium depends on realistic mass and center-of-gravity (CoG) coordinates rather than uniform cuboid approximations.
+We construct an audited physical-property registry (\texttt{bricknet\_training\_cog\_v3}) from LDraw CAD geometry over the $9{,}743$ BrickNet training part IDs: $6{,}781$ parts have CAD-supported standard CoG coordinates, $18$ composite assemblies require an equal-density assumption and are withheld from the standard profile, and $2{,}944$ parts remain unresolved.
+We estimate standard CoGs in local part coordinates from CAD occupancy and validate their sensitivity to changes in voxelization and mesh interpretation. For composite parts we use available component masses and relative transforms. In the frozen coverage audit, $32{,}081$ of $54{,}025$ registered TRAIN graphs have a standard CoG for each part, and $10{,}777$ also have catalog mass and collision geometry for every part. The confirmation uses the frozen v2 mass catalog with the v3 CoG registry.
+
+A full-property reference does not constrain which parts the generator proposes. Missing collision geometry or inconsistent pose reconstruction can reject a trial at the geometry stage. For realized candidates, the load checker returns $\mathcal{V}(G_k)\in\{\textsc{pass},\textsc{fail},\textsc{unknown}\}$. For example, an unavailable mass or CoG leaves the load verdict indeterminate.
+We retain \textsc{unknown}, failed, and empty builds in all-run denominators and assign them zero load-qualified visual credit. Rank-1 candidate pass rates use recorded first proposals under the applicable evaluation arm.
+
+\subsection{All-Prefix Articulated Wrench-Equilibrium Solver}
+For a geometrically valid prefix, let $m_i$ and $\mathbf{c}_i$ denote the mass and world CoG of body $i$. Our linear program (LP) solves for connector reaction wrenches $(\mathbf{f}_{i,e},\boldsymbol{\tau}_{i,e})$ at connector anchors $\mathbf{r}_e$ and for contact forces $\mathbf{q}_{i,p}$ at the support or inter-part contact points $\mathbf{r}_p$. We enforce
+\begin{align}
+  &\sum_{e \in \delta(i)} \mathbf{f}_{i,e} + \sum_{p \in C_k(i)} \mathbf{q}_{i,p} + m_i \mathbf{g} = \mathbf{0}, \label{eq:force-balance} \\
+  &\sum_{e \in \delta(i)} \!\bigl(\boldsymbol{\tau}_{i,e} + (\mathbf{r}_e - \mathbf{c}_i) \times \mathbf{f}_{i,e}\bigr) \nonumber \\
+  &\quad + \sum_{p \in C_k(i)} \!(\mathbf{r}_p - \mathbf{c}_i) \times \mathbf{q}_{i,p} = \mathbf{0}, \label{eq:torque-balance}
+\end{align}
+for each part, with equal and opposite reactions at shared connectors and between contacting parts. At a contact, $q_n$ is the local normal component and $q_u,q_v$ are its tangential components. The unilateral friction pyramid is
+\begin{equation}
+  q_n \ge 0, \qquad |q_u| + |q_v| \le \mu q_n .
+  \label{eq:floor-contact}
+\end{equation}
+
+Each connector reaction is rotated into its local joint frame (with local $Y$ along the connector axis and $XZ$ in the transverse plane) and constrained to a typed capacity polytope $\alpha\,\mathcal{W}_{\mathrm{type}(e)}$ parameterized by a shared scalar capacity multiplier $\alpha \ge 0$ (with nominal limits $0.2\,\mathrm{N}$ shear/pull-out, $2.0\,\mathrm{N}$ stud compression, $1.0\,\mathrm{mN}\!\cdot\!\mathrm{m}$ bending, $0.5\,\mathrm{mN}\!\cdot\!\mathrm{m}$ stud twist, $0.2\,\mathrm{N}$/$1.0\,\mathrm{mN}\!\cdot\!\mathrm{m}$ non-stud force/moment). A strength scale changes joint capacities. The nominal contact friction coefficient is $\mu=0.5$.
+\begin{itemize}
+  \setlength{\itemsep}{1pt}
+  \item \textbf{Stud:} constrains all six wrench components (axial force $f_Y$, twist $\tau_Y$, transverse shear $\mathbf{f}_{XZ}$, and bending $\boldsymbol{\tau}_{XZ}$) within nominal limits.
+  \item \textbf{Hinge:} releases torque about the hinge axis ($\tau_{\mathrm{hinge}}=0$ in the frozen passive profile) while transmitting remaining forces and transverse moments.
+  \item \textbf{Axle:} releases axial translation ($f_Y = 0$); keyed axle/cross matings transmit axial twist $\tau_Y$, whereas unkeyed pairings release twist ($\tau_Y = 0$).
+  \item \textbf{Ball:} transmits all three force components and releases all three moments ($\boldsymbol{\tau} = \mathbf{0}$).
+  \item \textbf{Fixed:} oriented pairs constrain all six wrench components; orientation-free pairs constrain three translational forces.
+\end{itemize}
+We solve $\alpha^\star = \min \alpha$ subject to \eqref{eq:force-balance}--\eqref{eq:floor-contact} and $(\mathbf{f}_e, \boldsymbol{\tau}_e) \in \alpha\,\mathcal{W}_{\mathrm{type}(e)}$, declaring $\mathcal{V}(G_k) = \textsc{pass}$ if $\alpha^\star \le 1+10^{-6}$ and the witness meets the residual tolerances. A definite infeasibility or capacity violation gives \textsc{fail}. Missing inputs, an inconclusive solve, or excess witness residual give \textsc{unknown}.
+
+\paragraph{Software Verification and Scope.}
+An analytic fixture places the same $5\,\mathrm{g}$ load at lever arms of $10$ and $30\,\mathrm{mm}$. The computed moments of $0.4905$ and $1.4715\,\mathrm{mN}\!\cdot\!\mathrm{m}$ fall on opposite sides of the nominal $1.0\,\mathrm{mN}\!\cdot\!\mathrm{m}$ limit. Our hardware capacities and floor friction remain uncalibrated. We therefore replay the four primary arms and the geometry-only control at capacity scales $0.5$ and $1.5$ with nominal friction, and at $\mu \in \{0.25,0.75\}$ with nominal capacity.
+
+\subsection{Development and Confirmation Cohorts}
+To limit overlap between project training and evaluation, we screen registered BrickNet DEV graphs with $3$--$12$ parts.
+Starting from $1{,}541$ full-property graphs, known exposure exclusions leave $309$ families, inventory exclusions against protected and fitted TRAIN sources leave $273$, and rigid-duplicate removal leaves $205$.
+Solving an exact mixed-integer linear program ($\text{MIP gap} = 0.0$) for the maximum pairwise-independent subset under part-inventory Jaccard similarity $< 0.8$ yields the exact optimum of $144$ distinct families.
+We partition these $144$ families via stratified assignment across size bands ($3$--$5$, $6$--$8$, $9$--$12$ parts) and five product strata (\texttt{building\_or\_furniture}, \texttt{figure\_or\_nature}, \texttt{tool\_or\_device}, \texttt{vehicle}, \texttt{other}) into \textbf{50 DEV families} for controlled method design and \textbf{94 sealed confirmation families} (worst-case $95\%$ Wilson half-width $9.9$\,pp), excluding all $144$ families and their near-duplicates from the registered TRAIN catalog, retrieval bank, and preference harvest. These exclusions apply to our pipeline. We do not have a record of the full upstream pretraining exposure.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SECTION 4: METHOD
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\method{}: Constrained Attachment Search and Physics-DPOP Alignment}
+\label{sec:method}
+
+\subsection{Gravity-Aware Native-First Constrained Attachment Search}
+\label{sec:search}
+
+The caption and accepted program condition a batch of complete BrickNet actions. The first action declares a root part and color. Subsequent actions also declare a typed link to an installed host. Each trial parses the extended program, reconstructs posed geometry and contacts, and checks that the installed parts retain their geometry and engagements. The verifier then checks static equilibrium for the entire trial prefix. A bounded budget accounts separately for decoder draws, realized or screened placements, geometry evaluations, and online equilibrium calls.
+
+\paragraph{Native proposals and fallback.}
+The controller tests complete native proposals in draw order and takes the first passing one. A first-ranked end token can terminate a nonempty build under the controller's termination rule. When the native slate fails, recovery retains the proposed child type and color, enumerates compatible typed attachments, and supplements these candidates with poses mined from TRAIN. Menus interleave upward, horizontal, and downward host-port directions in the world frame and stratify by joint subtype. For each recoverable child declaration, at most $12$ attachment candidates reach geometry screening. The decoder selects from surviving attachment strings, and the result must pass the same load gate. The frozen catalog and joint profiles were built from $50{,}892$ registered TRAIN families. Cref{app:runtime} gives the ordering and budget details.
+
+\subsection{Root-Frame Selection and Prospective Checking}
+\label{sec:root-width}
+
+The frozen implementation seats the root once on the support plane. Later proposals keep that translation and reject floor penetration or changes to installed poses. If all native first-attachment trials are rejected and the slate contains a floor violation, the controller can replay the same root and sampled child actions at $90^\circ$, $180^\circ$, and $270^\circ$ about the horizontal $X$ axis. It meters the probes and adopts the first frame with checked one- and two-part prefixes. The \texttt{w4} schedule uses width four throughout, while \texttt{w4r2} keeps four root drafts and uses width two on continuations. In the development ablation, root-frame selection with the base catalog increased the second-piece rate from $66/100$ to $86/100$.
+
+After a passing nonroot offer, the controller can sample a further slate from its trial prefix. If a follow-up passes, the two placements form one checked offer and both intermediate prefixes must qualify. If none passes, the first verified placement can still be committed. Without an outstanding tracked relation the controller then stops at the relevant search or budget condition. This policy does not undo earlier commitments. The later OPSD pilot tests a separate controller that can veto a passing parent after failed follow-up trials and restore a saved prefix when search is exhausted.
+
+\paragraph{Procedure reuse.}
+In the optional retrieval arms, the bank stores checked single placements and linked procedures with source identity, relative poses, and port roles. A query uses the caption and current assembly. The router binds matching interfaces to available host ports, screens explicit color and relation conflicts, and tests caption-conditioned likelihood lift before mechanical verification. It then offers native actions or defers. A linked offer checks each intermediate state in the receiving build. Any accepted action enters the same native prefix as an ordinary proposal. The frozen primary arms use catalog search; the retrieval comparison holds the policy and width fixed.
+
+\subsection{On-Policy Positive-Preserving Physics Alignment (Physics-DPOP)}
+\label{sec:dpop}
+
+Online constrained search achieves $96/100$ all-prefix stability on official \texttt{BrickNet-0.6B-SFT} ($0.4324$ qualified VQAScore on DEV), but requires $25.7$ candidate draws, $34.2$ placements, and $9.60$ equilibrium checks per build.
+To improve the generator's standalone physical validity and reduce sensitivity to narrowed search width, we align $\pi_\theta$ directly on solver-verified on-policy search traces.
+
+\paragraph{On-Policy Identity-Frame Preference Harvest.}
+We select official frozen \texttt{BrickNet-0.6B-SFT} as $\pi_{\mathrm{ref}}$ (beating an earlier SFT adapter on DEV: $0.3245$ vs.\ $0.3221$ Native and $0.4324$ vs.\ $0.4278$ \method{} qualified VQAScore, with $28\%$ vs.\ $7\%$ native \textsc{eos}).
+Rolling out \method{}-Inference over $1{,}500$ in-coverage TRAIN captions ($3{,}000$ runs, with all $144$ DEV and confirmation families excluded from the registered harvest) automatically yields exact, Identity-frame ($\mathbf{R}_0 = \mathbf{I}$) preference tuples $(x, y^+, y^-)$ at decision prefixes $x = (c, a_{1:t-1})$ where $y^+$ passes both geometry and all-prefix equilibrium:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}
+  \item \textbf{Equilibrium contrasts ($1{,}772$ pairs, $637$ families):} $y^-$ clears geometry but fails static equilibrium ($\mathcal{V}(G_t^-) = \textsc{fail}$, zero \textsc{unknown} negatives), spanning $398$ depth-$0$, $530$ depth-$1$, and $844$ depth-$\ge 2$ states.
+  \item \textbf{Verified-positive geometry contrasts ($3{,}883$ pairs):} $y^-$ fails geometry ($3{,}068$ ground-plane penetrations and $815$ mesh collisions) while $y^+$ passes both geometry and equilibrium.
+\end{itemize}
+Separately, deterministic multi-root Identity BFS verifies $406 / 1{,}500$ TRAIN ground-truth assemblies, supplying $2{,}897$ verified \texttt{gt\_step} SFT anchor transitions.
+
+\paragraph{Diagnosing Standard DPO Pathologies and Adopting Physics-DPOP.}
+In our controlled development run, standard DPO \citep{rafailov2023dpo} sharply boosted single-draw equilibrium pass ($73.2\% \to 90.8\%$ equilibrium-only; $91.9\%$ mixed), yet degraded width-$4$ \method{} qualified VQAScore from $0.4324$ to $0.4048$ through three measurable pathologies:
+(i)~\emph{likelihood displacement}, where decreasing $\log \pi_\theta(y^-|x)$ simultaneously depressed $\log \pi_\theta(y^+|x)$ (positive-action NLL rose from $0.318$ to $0.585$) and collapsed slate diversity from $3.66$ to $2.98$ unique complete proposals per $4$ draws, causing $22$ builds to exhaust their candidate pools prematurely;
+(ii)~\emph{EOS collapse} from oversampling ground-truth \textsc{eos} anchors (held-out \textsc{eos} NLL dropped $9.90 \to 0.193$, tripling early stops at depth $\le 4$ from $7$ to $23$); and
+(iii)~\emph{unmerged LoRA overhead} ($+55\%$ proposal latency).
+
+Physics-DPOP \citep{pal2024dpop} addresses these observations with a hinge penalty when a preferred-action likelihood falls below the reference, a positive token NLL term, and a verified placement anchor loss without EOS targets.
+\begin{align}
+  \Delta_\theta &= \log\frac{\pi_\theta(y^+|x)}{\pi_{\mathrm{ref}}(y^+|x)} - \log\frac{\pi_\theta(y^-|x)}{\pi_{\mathrm{ref}}(y^-|x)}, \\
+  \mathcal{L}_{\mathrm{DPOP}}(\theta) &= \mathbb{E}\Bigl[-\log\sigma\!\Bigl(\beta\bigl(\Delta_\theta - \lambda_{\mathrm{p}}\max(0, \delta_\theta^+)\bigr)\Bigr)\Bigr] \nonumber \\
+  &\quad + \lambda_{\mathrm{nll}}\,\mathbb{E}\!\left[-\tfrac{1}{|y^+|}\log\pi_\theta(y^+|x)\right], \label{eq:dpop}
+\end{align}
+where $\delta_\theta^+ = \log\pi_{\mathrm{ref}}(y^+|x) - \log\pi_\theta(y^+|x)$.
+The full loss adds $0.25$ times token-averaged NLL on four verified \texttt{gt\_step} anchors per update. We fit a rank-32 LoRA adapter \citep{hu2022lora} for 150 updates with $\beta=0.2$, $\lambda_{\mathrm{p}}=1.5$, $\lambda_{\mathrm{nll}}=0.1$, and a peak learning rate of $1.5\times10^{-5}$ under warmup and cosine decay. The 12 preferences per update are balanced by family within the configured pools. We merge the adapter before inference and use the same output format and controller as the reference checkpoint.
+
+\paragraph{Depth-stratified sampling.}
+In the fixed-prefix audit, geometry failures were absent at the empty root; at the first attachment, floor clearance becomes a frequent rejection. We group the $1{,}772$ equilibrium pairs by decision depth for analysis ($398$ at depth zero, $530$ at depth one, and $844$ at later decisions). The mixed training batch draws two equilibrium pairs from depth zero, two from depth one, two from the pooled equilibrium stream across all depths, and six geometry-negative pairs. The collision-only control draws 12 geometry-negative pairs using the same anchor and optimizer settings.
+
+\begin{table*}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{4.8pt}
+\caption{\textbf{Frozen confirmation of policy and search width.} All four arms use the same load-aware controller, 94 families, and two seeds. PASS counts nonempty builds that pass independent nominal replay at every installed prefix. Second part is a percentage. The final four columns give per-run online means.}
+\label{tab:main-results}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Policy & Width & Qual. VQA & PASS & Second part & Draws & Placements & Checks & Time (s) \\
+\midrule
+BrickNet-SFT & \texttt{w4} & 0.3937 & 182/188 & 83.5 & 27.02 & 32.90 & 10.39 & 1.944 \\
+Physics-DPOP & \texttt{w4} & 0.4358 & 187/188 & 91.0 & 27.55 & 31.90 & 9.35 & 1.717 \\
+BrickNet-SFT & \texttt{w4r2} & 0.3523 & 182/188 & 75.5 & 13.37 & 28.46 & 8.54 & 1.353 \\
+Physics-DPOP & \texttt{w4r2} & 0.4049 & 187/188 & 84.0 & 14.52 & 27.63 & 8.07 & 1.449 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Protocol and measures.}
+All caption-only arms start empty. We retain the 50-family development panel for method selection and report the separately authorized, frozen confirmation on 94 families with two seeds per family. The confirmation fixes the checkpoint, catalog, mechanics profile, score models, and run budgets. Each arm allows up to 12 installed parts, 48 draws, 48 placements, 48 online equilibrium checks, 512 geometry evaluations, and 120 seconds. We use paired family bootstrap intervals that keep both seeds together. We record online wall time from the start of generation through the controller's stop, before replay and rendering.
+
+We independently replay each exported program in its recorded assembly frame and retain \textsc{pass}, \textsc{fail}, \textsc{unknown}, and \textsc{empty} outcomes. Load-qualified VQAScore is the caption-image score averaged across two opposing renders for a mechanically passing build and zero otherwise. We also record SigLIP~2 caption-image agreement, DINOv2 reference-render similarity, and the rate of reaching a second checked part. Reference CAD is used only for evaluation. The score measures caption-image agreement and is distinct from an explicit check of every requested feature.
+
+\paragraph{Primary cost and quality comparison.}
+\Cref{tab:main-results} shows the policy-by-width factorial. Relative to BrickNet-SFT at \texttt{w4}, Physics-DPOP at \texttt{w4r2} uses $12.50$ fewer draws, $5.27$ fewer placements, and $2.31$ fewer equilibrium checks per run. It reduces mean online time by $0.495$\,s (95\% CI $[0.175,0.965]$\,s lower). The primary contrast improves nominal all-prefix PASS by $2.66$ percentage points ($[0.53,5.32]$). The remaining runs in these two arms are empty. Load-qualified VQAScore changes by $+0.0113$ ($[-0.0269,+0.0502]$). The estimate meets the prespecified $-0.01$ point criterion, while the lower confidence bound crosses that margin. The frozen decision therefore supports a cost reduction with inconclusive matched caption quality.
+
+At equal continuation width, the adapted policy improves qualified VQAScore by $0.0527$ ($[0.0164,0.0914]$) at \texttt{w4r2}. The additional difference between the two policies' responses to narrowing is $0.0105$ ($[-0.0202,0.0413]$). The factorial thus supports a same-width benefit; whether alignment reduces the quality penalty of narrowing remains uncertain.
+
+\paragraph{Geometry, start frame, and learned proposals.}
+On the same confirmation cohort, the geometry-only reference yields $36/188$ nominal passes, $88$ equilibrium failures, and $64$ indeterminate outcomes. Its raw VQAScore of $0.4727$ becomes $0.0773$ after load qualification; the same reference policy with online mechanics at \texttt{w4} achieves $0.3937$ qualified VQA. In development, changing only the base-catalog start-frame rule raised second-part success from $66/100$ to $86/100$ and qualified VQA from $0.3848$ to $0.4283$. In the confirmation, the reference with a fixed starting frame reaches a second part in $64.4\%$ of runs, compared with $83.5\%$ using root selection.
+
+The native width-one controls still verify each proposed placement, with catalog rescue and root-frame selection disabled. Physics-DPOP raises first-proposal joint pass from $57.83\%$ to $68.52\%$ against the reference ($+10.68$ percentage points, $[6.21,15.34]$). Its rank-one advantage over geometry-negative DPOP is $+1.91$ points ($[-2.72,6.48]$), while qualified VQAScore improves by $0.0364$ ($[0.0103,0.0645]$). These metrics capture different effects, since a policy can pass its next step and still stop before making a recognizable object. The complete confirmation controls appear in \Cref{tab:controls}.
+
+\paragraph{Procedure reuse and capacity sensitivity.}
+With the same Physics-DPOP policy at \texttt{w4}, the one-step and sequence banks change qualified VQAScore by $-0.0003$ ($[-0.0027,0.0022]$) and $+0.0005$ ($[-0.0016,0.0028]$), respectively. One linked offer is committed as a two-placement sequence. Across all 940 programs in the sensitivity panel, nominal replays reproduce the recorded outcomes. For the primary narrow Physics-DPOP arm, replay passes $187/188$ at nominal capacity and friction, $183/188$ at half capacity, and $179/188$ at either $\mu=0.25$ or $\mu=0.75$ under nominal capacity. The associated change in coverage reflects sensitivity of the modeled certificates.
+
+\paragraph{Support-and-panel diagnostic.}
+The exposed fixture from \Cref{sec:intro} is a replay with fixed offers. The controller rejects the two-action branch using the $2\times4$ support after testing the panel on its trial prefix, and accepts both actions using the $1\times8$ support. In the distinct caption-only continuation from the installed support, the tested policies initially propose a red tile and never install the specified panel. The replay isolates the value of the load check when a relevant candidate is available.
+
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+
+\method{} integrates all-prefix static verification, bounded attachment search, and physics preference alignment for text-conditioned articulated assemblies. In our frozen comparison, the adapted policy with narrower continuation search uses fewer online calls and less generation time than the wider reference, and returns more nominally verified builds. The matched-quality interval and the same-policy retrieval results limit the claims we can make about fidelity and reuse. The certificates use CAD properties and nominal connector parameters in a declared assembly frame. Final-use stability and physical executability require further evidence. The subsequent OPSD and release diagnostics in \Cref{app:pilot} examine these questions on separate cohorts and configurations.
+
+\section*{AI Use Statement}
+AI-assisted tools were used in software development and editorial drafting. The authors are responsible for the experimental evidence, its interpretation, and the manuscript.
+
+\section*{Impact Statement}
+This work studies text-conditioned design of articulated brick assemblies. Its software certificates can help screen candidate designs. The certificates depend on nominal material and contact assumptions, so their application to physical assembly requires validation of the operating conditions.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\section{Runtime Details and Reproduction}
+\label{app:runtime}
+
+\paragraph{State and execution.}
+The confirmation runner in \path{experiments/physbrick_week3/week3_common.py} pins the checkpoint, attachment data, mechanics, and scorer configurations. It invokes \path{experiments/briconstrain_20261207/controller.py} and the policy menu in \path{experiments/briconstrain_20261207/procedure_bank.py}. A runtime state stores the native program, posed graph, floor translation, root rotation, and depth. In \path{experiments/framed_experience/world.py}, each proposal is parsed with the accepted program, realized, checked for installed-pose consistency, and round-tripped through LDraw to reconstruct the engaged connections. A ground-plane check uses the configured collider vertices, and collision screening precedes the load solve. The released CoG is transformed into the world frame for each part. The nominal finite-wrench profile is assembled in \path{src/e2brick_plus/thesis_physics.py}; force and torque balance are solved with the typed capacities in \path{src/e2brick_plus/future_mechanics.py}.
+
+\paragraph{Order of decisions.}
+A primary slate first tries complete native actions, then attempts the rotated two-part start when eligible. In the optional early-memory arms, remapped donor proposals come after this stage and before catalog recovery. Catalog search uses compatible connector enumeration and TRAIN-derived joint pose templates. It samples among geometry-screened native attachments and checks the selected pose for load feasibility. A one-step accepted offer can seed a lookahead slate on a temporary state; a passing continuation is bundled into the same offer. The controller binds reused receipts to the exact parent state and action before it commits a multi-action offer. Failure of one bundled step leaves the parent unchanged. Each run returns the program, accepted graph, frame, counters, and stop reason. The runtime has no general stack of committed prefixes. Budget stops and exhausted candidate pools are recorded separately from geometric or mechanical failure.
+
+\paragraph{Training and evaluation.}
+The mixed and geometry-negative fits share the reference model, LoRA configuration, anchor pool, and update schedule. The rows in \Cref{tab:main-results,tab:controls} use the mechanically qualified outcome from a fresh replay. Each attempted run contributes to the reported denominators. Independent replay is offline and excluded from online counters and wall time. The final audit reconciled all $3{,}196$ registered runs, including $3{,}008$ mechanics-online runs with zero recorded replay failures. The geometry-only arm performs zero online mechanics calls. Its exported program still receives offline load evaluation. A blinded feature-grading packet was prepared, and the results here report the automated scores and replay outcomes.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Frozen controls on the confirmation cohort.} Columns and denominators follow \Cref{tab:main-results}. Native variants retain mechanics admission and omit catalog rescue and root-frame selection. Winner-SFT fits preferred placements with supervised learning. Geom.-neg. DPOP uses geometry-failing negatives. Comparisons of wall time across separately run blocks are descriptive.}
+\label{tab:controls}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Regime & Policy & Qual. VQA & PASS & Second part & Draws & Placements & Checks & Time (s) \\
+\midrule
+Native \texttt{w1} & BrickNet-SFT & 0.1464 & 122/188 & 21.8 & 2.32 & 2.31 & 1.84 & 0.393 \\
+Native \texttt{w1} & Winner-SFT & 0.1605 & 131/188 & 30.3 & 2.72 & 2.71 & 2.26 & 0.472 \\
+Native \texttt{w1} & Geom.-neg. DPOP & 0.1674 & 135/188 & 35.1 & 2.88 & 2.84 & 2.40 & 0.493 \\
+Native \texttt{w1} & Physics-DPOP & 0.2039 & 141/188 & 39.4 & 3.02 & 2.97 & 2.50 & 0.520 \\
+Native \texttt{w4} & BrickNet-SFT & 0.2852 & 182/188 & 53.2 & 17.98 & 8.58 & 5.49 & 1.079 \\
+Native \texttt{w4} & Physics-DPOP & 0.3299 & 187/188 & 64.9 & 20.85 & 8.74 & 5.85 & 1.213 \\
+Geometry-only \texttt{w4} & BrickNet-SFT & 0.0773 & 36/188 & 41.5 & 34.02 & 25.08 & 0.00 & 2.016 \\
+Fixed-root \texttt{w4} & BrickNet-SFT & 0.3235 & 182/188 & 64.4 & 21.26 & 35.98 & 7.58 & 1.337 \\
+PhysBrick \texttt{w4} & Winner-SFT & 0.4166 & 186/188 & 87.8 & 29.23 & 33.50 & 10.45 & 1.825 \\
+PhysBrick \texttt{w4} & Geom.-neg. DPOP & 0.3775 & 187/188 & 83.0 & 26.26 & 35.08 & 8.90 & 1.601 \\
+PhysBrick \texttt{w4r2} & Geom.-neg. DPOP & 0.3570 & 187/188 & 78.2 & 13.02 & 26.54 & 7.14 & 1.223 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Separate OPSD and Release Diagnostics}
+\label{app:pilot}
+
+The subsequent OPSD pilot uses the controller in \path{src/e2brick_plus/opsd/controller.py}. It seats the growing assembly on the support plane at each trial, includes modeled holding torque for applicable pin and hinge connections, and tests whether releasing an uncertain axis changes the load judgment. After an immediately passing move, the controller samples a bounded follow-up slate on a copy. Under the veto configuration, a failed searched continuation can eliminate the current candidate. A budget-interrupted probe remains inconclusive for training. A passing follow-up can justify committing its parent. The next installed state receives a fresh slate. When search stalls, bounded backtracking can restore a saved accepted prefix. The pilot runs without a retrieval bank.
+
+The on-policy collector assigns grades using these verification outcomes. An action-prefix trie aggregates the effects of checked moves on teacher token probabilities; the adapter minimizes per-token reverse KL with a verified-placement anchor. The 0.6B first round collected $5{,}000$ rollouts and completed two 150-update fits. Its paired development evaluations leave the relative quality unresolved. Collection of the next round paused after $2{,}527$ validated rollout pairs, before fitting. The release-aware 4B qualification found seven certified endings in $296$ branch outcomes but no family with two distinct siblings certified on both seeds among 16 screened TRAIN families. That screen stopped at qualification.
+
+Assembly orientation and final use pose can impose different requirements. In a separate four-caption vehicle pilot with stock 4B, deferring the wheels gave four seven-part chassis that passed upright release, while both controls passed zero. Whole-caption completion was zero in all arms because the released chassis did not include the requested body features. The release evidence comes from software checks under the recorded pose and capacity assumptions.
+
+\begin{table*}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Locked development results with official BrickNet-SFT as the reference.} Each listed arm uses 50 families and two seeds. PASS is the percentage of runs with a nonempty verified build. The final four columns report mean online costs.}
+\label{tab:dev}
+\begin{tabular}{llrrrrrr}
+\toprule
+Regime & Policy & Qual. VQA & PASS (\%) & Draws & Placements & Checks & Time (s) \\
+\midrule
+Native \texttt{w1} & BrickNet-SFT & 0.1643 & 74 & 2.09 & 2.08 & 1.49 & 0.355 \\
+Native \texttt{w1} & Winner-SFT & 0.1959 & 76 & 2.36 & 2.35 & 1.77 & 0.402 \\
+Native \texttt{w1} & Geom.-neg. DPOP & 0.2034 & 75 & 2.46 & 2.45 & 1.95 & 0.423 \\
+Native \texttt{w1} & Physics-DPOP & 0.2266 & 83 & 3.20 & 3.19 & 2.67 & 0.575 \\
+Native \texttt{w4} & BrickNet-SFT & 0.3245 & 96 & 17.16 & 8.45 & 5.19 & 1.026 \\
+Native \texttt{w4} & Winner-SFT & 0.3549 & 99 & 20.04 & 8.81 & 5.88 & 1.210 \\
+Native \texttt{w4} & Geom.-neg. DPOP & 0.3279 & 97 & 17.48 & 8.14 & 5.03 & 1.031 \\
+Native \texttt{w4} & Physics-DPOP & 0.3576 & 100 & 19.44 & 8.02 & 5.12 & 1.154 \\
+PhysBrick \texttt{w4r2} & BrickNet-SFT & 0.3991 & 96 & 12.72 & 29.02 & 7.86 & 1.250 \\
+PhysBrick \texttt{w4r2} & Winner-SFT & 0.4079 & 99 & 14.70 & 28.60 & 8.51 & 1.549 \\
+PhysBrick \texttt{w4r2} & Geom.-neg. DPOP & 0.4118 & 97 & 13.04 & 28.15 & 7.19 & 1.243 \\
+PhysBrick \texttt{w4r2} & Physics-DPOP & 0.4183 & 100 & 14.86 & 25.89 & 8.01 & 1.494 \\
+PhysBrick \texttt{w4} & BrickNet-SFT & 0.4324 & 96 & 25.68 & 34.17 & 9.60 & 1.638 \\
+PhysBrick \texttt{w4} & Winner-SFT & 0.4207 & 99 & 27.76 & 33.25 & 10.07 & 1.805 \\
+PhysBrick \texttt{w4} & Geom.-neg. DPOP & 0.3995 & 97 & 24.40 & 34.26 & 8.46 & 1.506 \\
+PhysBrick \texttt{w4} & Physics-DPOP & 0.4258 & 100 & 26.72 & 32.98 & 8.72 & 1.663 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Development Results}
+\label{app:development}
+
+The Week 1 expanded load-aware controller gives $0.4278$ qualified VQA compared with $0.3221$ for matched Native and $0.1225$ for the collision-only control, using the same ordinary SFT adapter. All-prefix PASS is $96/100$ for both checked arms and $27/100$ for collision only. The two checked arms tie on nominal PASS, so the gate requiring gains over both controls on both endpoints does not pass. Replacing the ordinary adapter with the official BrickNet-SFT checkpoint gives the distinct locked DEV comparison in \Cref{tab:dev}. On that cohort the narrow mixed policy achieves $0.4183$ qualified VQA versus $0.4324$ for the wide reference, missing the $-0.01$ point floor. The 94-family comparison reports a separate frozen decision.
+
+
+
+\end{document}
+

@@ -1,0 +1,31 @@
+{
+  "stage32": {
+    "counts": {
+      "matched_roots": 188,
+      "shared_keys": 919,
+      "fixed_shared_occurrences": 921,
+      "reference_shared_occurrences": 921,
+      "fixed_repeated_keys": 2,
+      "reference_repeated_keys": 2,
+      "fixed_only_keys": 78,
+      "reference_only_keys": 349,
+      "fixed_total_invocations": 999,
+      "reference_total_invocations": 1270,
+      "shared_keys_with_different_multiplicity": 0
+    },
+    "input_manifest_sha256": "492240c4b3dffb4961dfdca1235246396c1e61193a9822898578b46c75a6d6f3",
+    "generation_calls": 0,
+    "visual_scorer_calls": 0,
+    "geometry_or_load_replay_calls": 0
+  },
+  "stage33": {
+    "passed": true,
+    "endpoint_generation_calls": 0,
+    "visual_scorer_calls": 0,
+    "nominal_sensitivity_parity": 940,
+    "donor_commits": {
+      "retrieval_one_step": 1,
+      "retrieval_sequence": 2
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "run_counts": {
+    "primary": 752,
+    "native": 1128,
+    "inference": 940,
+    "retrieval": 376
+  },
+  "primary_tier": {
+    "tier": 2,
+    "label": "Point-gate pass with inconclusive matched quality",
+    "vqa_margin": -0.01,
+    "stability_ok": true,
+    "costs_ok": true,
+    "cost_checks": {
+      "draws": true,
+      "placements": true,
+      "checks": true,
+      "seconds": true
+    },
+    "same_width_ok": true,
+    "point_ok": true,
+    "lower_bound_ok": false
+  },
+  "count_and_wall_ceiling_violations": 0,
+  "geometry_only_runs": 188,
+  "geometry_only_online_checks": 0,
+  "mechanics_online_runs": 3008,
+  "offline_replay_failures_mechanics_online": 0,
+  "nominal_sensitivity_parity": 940,
+  "fixed_root_shared_batches_identical": 919,
+  "fixed_root_shared_occurrences_per_arm": 921,
+  "stage30_preflight_sha256": "b16a11b1003c0820451c63a99e0b2baa50a1b6ccdd6e841c3e80455627bda909",
+  "unseal_receipt_sha256": "20f9f5a1d166b8eadb4d961f7fa17a3ce4085512299b2856c1be0694a737be22",
+  "parity_recovery_sha256": "a5053627001fd20a473f36a6de6ad8fe06a6d927777da465ba2ceabf1925778a",
+  "parity_recovery_input_manifest_sha256": "492240c4b3dffb4961dfdca1235246396c1e61193a9822898578b46c75a6d6f3",
+  "secondary_summary_recovery_sha256": "4a72898f24a2fe5208c7f63b4722a64b38f77b5a32b083c4fff02e8328ce8696"
+}

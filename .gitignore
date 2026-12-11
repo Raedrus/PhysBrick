@@ -20,6 +20,7 @@ dist/
 /data/*
 !/data/physical_properties/
 /data/physical_properties/*
+!/data/physical_properties/opsd_checker_profile_v1.json
 !/data/physical_properties/bricknet_training_cog_v3/
 /data/physical_properties/bricknet_training_cog_v3/*
 !/data/physical_properties/bricknet_training_cog_v3/checker_profile.json

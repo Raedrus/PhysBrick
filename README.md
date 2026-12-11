@@ -2,6 +2,24 @@
 
 PhysBrick builds a digital LEGO assembly from a text caption. BrickNet proposes the next placement. The controller checks geometry and static equilibrium for the assembly after that placement. Mixed DPOP learns preferences from checked training attempts. An optional recipe bank proposes previously checked moves that the controller checks again on the new assembly.
 
+## Frozen DPOP release
+
+To recover the 9 December 2026 generator, check out the `dpop-release-20261209` tag and install its pinned assets.
+
+```bash
+git switch --detach dpop-release-20261209
+git lfs pull
+bash scripts/install_runtime.sh
+```
+
+The tag pins the exact generator source, default search settings, environment lock, and eight LFS archive parts. The [runtime guide](runtime_bundle/README.md) gives the inference command and recipe options.
+
+## Research snapshot · 11 December 2026
+
+- [ICML 2027 draft](paper/icml2027_physbrick/main.tex) with its bibliography and conference styles. Build it from its directory with `latexmk -pdf main.tex`.
+- [Results and evidence](results/README.md) for the registered DPOP confirmation, OPSD development, and the BrickNet 4B evaluation.
+- [Research entry points and inputs](docs/research.md) for OPSD, release-aware generation and training, and the experience pilots.
+
 ## Start with the CPU example
 
 From the repo root with Python 3.11:

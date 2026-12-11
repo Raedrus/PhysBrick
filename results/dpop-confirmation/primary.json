@@ -1,0 +1,1435 @@
+{
+  "arms": {
+    "physbrick_w4": {
+      "base_ref": {
+        "metrics": {
+          "draws": {
+            "mean": 27.02127659574468,
+            "numerator": 5080.0,
+            "denominator": 188.0
+          },
+          "placements": {
+            "mean": 32.898936170212764,
+            "numerator": 6185.0,
+            "denominator": 188.0
+          },
+          "checks": {
+            "mean": 10.388297872340425,
+            "numerator": 1953.0,
+            "denominator": 188.0
+          },
+          "seconds": {
+            "mean": 1.9435801744669121,
+            "numerator": 365.3930727997795,
+            "denominator": 188.0
+          },
+          "model_calls": {
+            "mean": 6.75531914893617,
+            "numerator": 1270.0,
+            "denominator": 188.0
+          },
+          "decoder_seconds": {
+            "mean": 1.5809908975401838,
+            "numerator": 297.22628873755457,
+            "denominator": 188.0
+          },
+          "geometry_calls": {
+            "mean": 32.898936170212764,
+            "numerator": 6185.0,
+            "denominator": 188.0
+          },
+          "all_prefix_pass": {
+            "mean": 0.9680851063829787,
+            "numerator": 182.0,
+            "denominator": 188.0
+          },
+          "empty_start": {
+            "mean": 0.031914893617021274,
+            "numerator": 6.0,
+            "denominator": 188.0
+          },
+          "second_piece": {
+            "mean": 0.8351063829787234,
+            "numerator": 157.0,
+            "denominator": 188.0
+          },
+          "checked_parts": {
+            "mean": 5.968085106382978,
+            "numerator": 1122.0,
+            "denominator": 188.0
+          },
+          "load_check_seconds": {
+            "mean": 0.30918822374022714,
+            "numerator": 58.1273860631627,
+            "denominator": 188.0
+          },
+          "rescue_commits": {
+            "mean": 0.23404255319148937,
+            "numerator": 44.0,
+            "denominator": 188.0
+          },
+          "rotated_start_commits": {
+            "mean": 0.28191489361702127,
+            "numerator": 53.0,
+            "denominator": 188.0
+          },
+          "committed_retrieval": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 188.0
+          },
+          "pool_exhausted_count": {
+            "mean": 0.18085106382978725,
+            "numerator": 34.0,
+            "denominator": 188.0
+          },
+          "eos_rate": {
+            "mean": 0.2553191489361702,
+            "numerator": 48.0,
+            "denominator": 188.0
+          },
+          "early_eos_le4_count": {
+            "mean": 0.03723404255319149,
+            "numerator": 7.0,
+            "denominator": 188.0
+          },
+          "equilibrium_failure_rate": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 182.0
+          },
+          "draws_per_part": {
+            "mean": 4.527629233511586,
+            "numerator": 5080.0,
+            "denominator": 1122.0
+          },
+          "placements_per_part": {
+            "mean": 5.5124777183600715,
+            "numerator": 6185.0,
+            "denominator": 1122.0
+          },
+          "checks_per_part": {
+            "mean": 1.7406417112299466,
+            "numerator": 1953.0,
+            "denominator": 1122.0
+          },
+          "raw_siglip": {
+            "mean": 0.5362845736048806,
+            "numerator": 100.82149983771754,
+            "denominator": 188.0
+          },
+          "raw_siglip_available": {
+            "mean": 0.5539642848226238,
+            "numerator": 100.82149983771754,
+            "denominator": 182.0
+          },
+          "checked_siglip": {
+            "mean": 0.5362845736048806,
+            "numerator": 100.82149983771754,
+            "denominator": 188.0
+          },
+          "raw_vqa": {
+            "mean": 0.39368184803281614,
+            "numerator": 74.01218743016943,
+            "denominator": 188.0
+          },
+          "raw_vqa_available": {
+            "mean": 0.40666037049543646,
+            "numerator": 74.01218743016943,
+            "denominator": 182.0
+          },
+          "checked_vqa": {
+            "mean": 0.39368184803281614,
+            "numerator": 74.01218743016943,
+            "denominator": 188.0
+          },
+          "raw_dino": {
+            "mean": 0.494732797383628,
+            "numerator": 93.00976590812206,
+            "denominator": 188.0
+          },
+          "raw_dino_available": {
+            "mean": 0.5471162700477769,
+            "numerator": 93.00976590812206,
+            "denominator": 170.0
+          },
+          "checked_dino": {
+            "mean": 0.494732797383628,
+            "numerator": 93.00976590812206,
+            "denominator": 188.0
+          },
+          "first_proposal_geom_pass": {
+            "mean": 0.769672131147541,
+            "numerator": 939.0,
+            "denominator": 1220.0
+          },
+          "first_proposal_eq_pass": {
+            "mean": 0.759318423855165,
+            "numerator": 713.0,
+            "denominator": 939.0
+          },
+          "first_proposal_overall_pass": {
+            "mean": 0.5844262295081967,
+            "numerator": 713.0,
+            "denominator": 1220.0
+          }
+        },
+        "offline_audit": {
+          "PASS": 182,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "EMPTY": 6
+        },
+        "offline_costs": {
+          "offline_mechanics_geometry_calls": 1122,
+          "offline_mechanics_checks": 1122,
+          "offline_mechanics_seconds": 62.10614118655212,
+          "offline_geometry_calls": 0,
+          "offline_geometry_seconds": 0.0
+        }
+      },
+      "dpop_mixed_mid": {
+        "metrics": {
+          "draws": {
+            "mean": 27.5531914893617,
+            "numerator": 5180.0,
+            "denominator": 188.0
+          },
+          "placements": {
+            "mean": 31.898936170212767,
+            "numerator": 5997.0,
+            "denominator": 188.0
+          },
+          "checks": {
+            "mean": 9.351063829787234,
+            "numerator": 1758.0,
+            "denominator": 188.0
+          },
+          "seconds": {
+            "mean": 1.7171372775984755,
+            "numerator": 322.8218081885134,
+            "denominator": 188.0
+          },
+          "model_calls": {
+            "mean": 6.888297872340425,
+            "numerator": 1295.0,
+            "denominator": 188.0
+          },
+          "decoder_seconds": {
+            "mean": 1.583020404372872,
+            "numerator": 297.60783602209995,
+            "denominator": 188.0
+          },
+          "geometry_calls": {
+            "mean": 31.898936170212767,
+            "numerator": 5997.0,
+            "denominator": 188.0
+          },
+          "all_prefix_pass": {
+            "mean": 0.9946808510638298,
+            "numerator": 187.0,
+            "denominator": 188.0
+          },
+          "empty_start": {
+            "mean": 0.005319148936170213,
+            "numerator": 1.0,
+            "denominator": 188.0
+          },
+          "second_piece": {
+            "mean": 0.9095744680851063,
+            "numerator": 171.0,
+            "denominator": 188.0
+          },
+          "checked_parts": {
+            "mean": 6.085106382978723,
+            "numerator": 1144.0,
+            "denominator": 188.0
+          },
+          "load_check_seconds": {
+            "mean": 0.08443340062822631,
+            "numerator": 15.873479318106547,
+            "denominator": 188.0
+          },
+          "rescue_commits": {
+            "mean": 0.26595744680851063,
+            "numerator": 50.0,
+            "denominator": 188.0
+          },
+          "rotated_start_commits": {
+            "mean": 0.2127659574468085,
+            "numerator": 40.0,
+            "denominator": 188.0
+          },
+          "committed_retrieval": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 188.0
+          },
+          "pool_exhausted_count": {
+            "mean": 0.1595744680851064,
+            "numerator": 30.0,
+            "denominator": 188.0
+          },
+          "eos_rate": {
+            "mean": 0.2978723404255319,
+            "numerator": 56.0,
+            "denominator": 188.0
+          },
+          "early_eos_le4_count": {
+            "mean": 0.06382978723404255,
+            "numerator": 12.0,
+            "denominator": 188.0
+          },
+          "equilibrium_failure_rate": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 187.0
+          },
+          "draws_per_part": {
+            "mean": 4.527972027972028,
+            "numerator": 5180.0,
+            "denominator": 1144.0
+          },
+          "placements_per_part": {
+            "mean": 5.2421328671328675,
+            "numerator": 5997.0,
+            "denominator": 1144.0
+          },
+          "checks_per_part": {
+            "mean": 1.5367132867132867,
+            "numerator": 1758.0,
+            "denominator": 1144.0
+          },
+          "raw_siglip": {
+            "mean": 0.6000124133471348,
+            "numerator": 112.80233370926135,
+            "denominator": 188.0
+          },
+          "raw_siglip_available": {
+            "mean": 0.6032210358784029,
+            "numerator": 112.80233370926135,
+            "denominator": 187.0
+          },
+          "checked_siglip": {
+            "mean": 0.6000124133471348,
+            "numerator": 112.80233370926135,
+            "denominator": 188.0
+          },
+          "raw_vqa": {
+            "mean": 0.4358420942048047,
+            "numerator": 81.93831371050328,
+            "denominator": 188.0
+          },
+          "raw_vqa_available": {
+            "mean": 0.4381728005909266,
+            "numerator": 81.93831371050328,
+            "denominator": 187.0
+          },
+          "checked_vqa": {
+            "mean": 0.4358420942048047,
+            "numerator": 81.93831371050328,
+            "denominator": 188.0
+          },
+          "raw_dino": {
+            "mean": 0.5105521217226348,
+            "numerator": 95.98379888385534,
+            "denominator": 188.0
+          },
+          "raw_dino_available": {
+            "mean": 0.5484788507648877,
+            "numerator": 95.98379888385534,
+            "denominator": 175.0
+          },
+          "checked_dino": {
+            "mean": 0.5105521217226348,
+            "numerator": 95.98379888385534,
+            "denominator": 188.0
+          },
+          "first_proposal_geom_pass": {
+            "mean": 0.7924071082390953,
+            "numerator": 981.0,
+            "denominator": 1238.0
+          },
+          "first_proposal_eq_pass": {
+            "mean": 0.8205912334352702,
+            "numerator": 805.0,
+            "denominator": 981.0
+          },
+          "first_proposal_overall_pass": {
+            "mean": 0.6502423263327949,
+            "numerator": 805.0,
+            "denominator": 1238.0
+          }
+        },
+        "offline_audit": {
+          "PASS": 187,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "EMPTY": 1
+        },
+        "offline_costs": {
+          "offline_mechanics_geometry_calls": 1144,
+          "offline_mechanics_checks": 1144,
+          "offline_mechanics_seconds": 12.953638717764989,
+          "offline_geometry_calls": 0,
+          "offline_geometry_seconds": 0.0
+        }
+      }
+    },
+    "physbrick_w4r2": {
+      "base_ref": {
+        "metrics": {
+          "draws": {
+            "mean": 13.372340425531915,
+            "numerator": 2514.0,
+            "denominator": 188.0
+          },
+          "placements": {
+            "mean": 28.45744680851064,
+            "numerator": 5350.0,
+            "denominator": 188.0
+          },
+          "checks": {
+            "mean": 8.537234042553191,
+            "numerator": 1605.0,
+            "denominator": 188.0
+          },
+          "seconds": {
+            "mean": 1.3533153694793036,
+            "numerator": 254.4232894621091,
+            "denominator": 188.0
+          },
+          "model_calls": {
+            "mean": 5.6861702127659575,
+            "numerator": 1069.0,
+            "denominator": 188.0
+          },
+          "decoder_seconds": {
+            "mean": 1.238132826972473,
+            "numerator": 232.7689714708249,
+            "denominator": 188.0
+          },
+          "geometry_calls": {
+            "mean": 28.45744680851064,
+            "numerator": 5350.0,
+            "denominator": 188.0
+          },
+          "all_prefix_pass": {
+            "mean": 0.9680851063829787,
+            "numerator": 182.0,
+            "denominator": 188.0
+          },
+          "empty_start": {
+            "mean": 0.031914893617021274,
+            "numerator": 6.0,
+            "denominator": 188.0
+          },
+          "second_piece": {
+            "mean": 0.7553191489361702,
+            "numerator": 142.0,
+            "denominator": 188.0
+          },
+          "checked_parts": {
+            "mean": 4.808510638297872,
+            "numerator": 904.0,
+            "denominator": 188.0
+          },
+          "load_check_seconds": {
+            "mean": 0.07311743239784227,
+            "numerator": 13.746077290794346,
+            "denominator": 188.0
+          },
+          "rescue_commits": {
+            "mean": 0.3191489361702128,
+            "numerator": 60.0,
+            "denominator": 188.0
+          },
+          "rotated_start_commits": {
+            "mean": 0.3351063829787234,
+            "numerator": 63.0,
+            "denominator": 188.0
+          },
+          "committed_retrieval": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 188.0
+          },
+          "pool_exhausted_count": {
+            "mean": 0.6170212765957447,
+            "numerator": 116.0,
+            "denominator": 188.0
+          },
+          "eos_rate": {
+            "mean": 0.1595744680851064,
+            "numerator": 30.0,
+            "denominator": 188.0
+          },
+          "early_eos_le4_count": {
+            "mean": 0.026595744680851064,
+            "numerator": 5.0,
+            "denominator": 188.0
+          },
+          "equilibrium_failure_rate": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 182.0
+          },
+          "draws_per_part": {
+            "mean": 2.7809734513274336,
+            "numerator": 2514.0,
+            "denominator": 904.0
+          },
+          "placements_per_part": {
+            "mean": 5.918141592920354,
+            "numerator": 5350.0,
+            "denominator": 904.0
+          },
+          "checks_per_part": {
+            "mean": 1.7754424778761062,
+            "numerator": 1605.0,
+            "denominator": 904.0
+          },
+          "raw_siglip": {
+            "mean": 0.4841090701326983,
+            "numerator": 91.01250518494729,
+            "denominator": 188.0
+          },
+          "raw_siglip_available": {
+            "mean": 0.5000687098074027,
+            "numerator": 91.01250518494729,
+            "denominator": 182.0
+          },
+          "checked_siglip": {
+            "mean": 0.4841090701326983,
+            "numerator": 91.01250518494729,
+            "denominator": 188.0
+          },
+          "raw_vqa": {
+            "mean": 0.352289420512921,
+            "numerator": 66.23041105642915,
+            "denominator": 188.0
+          },
+          "raw_vqa_available": {
+            "mean": 0.3639033574529074,
+            "numerator": 66.23041105642915,
+            "denominator": 182.0
+          },
+          "checked_vqa": {
+            "mean": 0.352289420512921,
+            "numerator": 66.23041105642915,
+            "denominator": 188.0
+          },
+          "raw_dino": {
+            "mean": 0.4876228594716559,
+            "numerator": 91.67309758067131,
+            "denominator": 188.0
+          },
+          "raw_dino_available": {
+            "mean": 0.5392535151804194,
+            "numerator": 91.67309758067131,
+            "denominator": 170.0
+          },
+          "checked_dino": {
+            "mean": 0.4876228594716559,
+            "numerator": 91.67309758067131,
+            "denominator": 188.0
+          },
+          "first_proposal_geom_pass": {
+            "mean": 0.7678227360308285,
+            "numerator": 797.0,
+            "denominator": 1038.0
+          },
+          "first_proposal_eq_pass": {
+            "mean": 0.7365119196988708,
+            "numerator": 587.0,
+            "denominator": 797.0
+          },
+          "first_proposal_overall_pass": {
+            "mean": 0.5655105973025049,
+            "numerator": 587.0,
+            "denominator": 1038.0
+          }
+        },
+        "offline_audit": {
+          "PASS": 182,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "EMPTY": 6
+        },
+        "offline_costs": {
+          "offline_mechanics_geometry_calls": 904,
+          "offline_mechanics_checks": 904,
+          "offline_mechanics_seconds": 11.204246885259636,
+          "offline_geometry_calls": 0,
+          "offline_geometry_seconds": 0.0
+        }
+      },
+      "dpop_mixed_mid": {
+        "metrics": {
+          "draws": {
+            "mean": 14.52127659574468,
+            "numerator": 2730.0,
+            "denominator": 188.0
+          },
+          "placements": {
+            "mean": 27.627659574468087,
+            "numerator": 5194.0,
+            "denominator": 188.0
+          },
+          "checks": {
+            "mean": 8.074468085106384,
+            "numerator": 1518.0,
+            "denominator": 188.0
+          },
+          "seconds": {
+            "mean": 1.448778485638731,
+            "numerator": 272.3703553000814,
+            "denominator": 188.0
+          },
+          "model_calls": {
+            "mean": 6.26063829787234,
+            "numerator": 1177.0,
+            "denominator": 188.0
+          },
+          "decoder_seconds": {
+            "mean": 1.3327644794802875,
+            "numerator": 250.55972214229405,
+            "denominator": 188.0
+          },
+          "geometry_calls": {
+            "mean": 27.627659574468087,
+            "numerator": 5194.0,
+            "denominator": 188.0
+          },
+          "all_prefix_pass": {
+            "mean": 0.9946808510638298,
+            "numerator": 187.0,
+            "denominator": 188.0
+          },
+          "empty_start": {
+            "mean": 0.005319148936170213,
+            "numerator": 1.0,
+            "denominator": 188.0
+          },
+          "second_piece": {
+            "mean": 0.8404255319148937,
+            "numerator": 158.0,
+            "denominator": 188.0
+          },
+          "checked_parts": {
+            "mean": 5.414893617021277,
+            "numerator": 1018.0,
+            "denominator": 188.0
+          },
+          "load_check_seconds": {
+            "mean": 0.07599506745216476,
+            "numerator": 14.287072681006975,
+            "denominator": 188.0
+          },
+          "rescue_commits": {
+            "mean": 0.35638297872340424,
+            "numerator": 67.0,
+            "denominator": 188.0
+          },
+          "rotated_start_commits": {
+            "mean": 0.2074468085106383,
+            "numerator": 39.0,
+            "denominator": 188.0
+          },
+          "committed_retrieval": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 188.0
+          },
+          "pool_exhausted_count": {
+            "mean": 0.5585106382978723,
+            "numerator": 105.0,
+            "denominator": 188.0
+          },
+          "eos_rate": {
+            "mean": 0.18617021276595744,
+            "numerator": 35.0,
+            "denominator": 188.0
+          },
+          "early_eos_le4_count": {
+            "mean": 0.0425531914893617,
+            "numerator": 8.0,
+            "denominator": 188.0
+          },
+          "equilibrium_failure_rate": {
+            "mean": 0.0,
+            "numerator": 0.0,
+            "denominator": 187.0
+          },
+          "draws_per_part": {
+            "mean": 2.681728880157171,
+            "numerator": 2730.0,
+            "denominator": 1018.0
+          },
+          "placements_per_part": {
+            "mean": 5.102161100196463,
+            "numerator": 5194.0,
+            "denominator": 1018.0
+          },
+          "checks_per_part": {
+            "mean": 1.4911591355599214,
+            "numerator": 1518.0,
+            "denominator": 1018.0
+          },
+          "raw_siglip": {
+            "mean": 0.5492815473721918,
+            "numerator": 103.26493090597205,
+            "denominator": 188.0
+          },
+          "raw_siglip_available": {
+            "mean": 0.5522188818501179,
+            "numerator": 103.26493090597205,
+            "denominator": 187.0
+          },
+          "checked_siglip": {
+            "mean": 0.5492815473721918,
+            "numerator": 103.26493090597205,
+            "denominator": 188.0
+          },
+          "raw_vqa": {
+            "mean": 0.4049480739247767,
+            "numerator": 76.13023789785802,
+            "denominator": 188.0
+          },
+          "raw_vqa_available": {
+            "mean": 0.4071135716462996,
+            "numerator": 76.13023789785802,
+            "denominator": 187.0
+          },
+          "checked_vqa": {
+            "mean": 0.4049480739247767,
+            "numerator": 76.13023789785802,
+            "denominator": 188.0
+          },
+          "raw_dino": {
+            "mean": 0.49794320536262177,
+            "numerator": 93.6133226081729,
+            "denominator": 188.0
+          },
+          "raw_dino_available": {
+            "mean": 0.5349332720467023,
+            "numerator": 93.6133226081729,
+            "denominator": 175.0
+          },
+          "checked_dino": {
+            "mean": 0.49794320536262177,
+            "numerator": 93.6133226081729,
+            "denominator": 188.0
+          },
+          "first_proposal_geom_pass": {
+            "mean": 0.8038528896672504,
+            "numerator": 918.0,
+            "denominator": 1142.0
+          },
+          "first_proposal_eq_pass": {
+            "mean": 0.8224400871459695,
+            "numerator": 755.0,
+            "denominator": 918.0
+          },
+          "first_proposal_overall_pass": {
+            "mean": 0.6611208406304728,
+            "numerator": 755.0,
+            "denominator": 1142.0
+          }
+        },
+        "offline_audit": {
+          "PASS": 187,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "EMPTY": 1
+        },
+        "offline_costs": {
+          "offline_mechanics_geometry_calls": 1018,
+          "offline_mechanics_checks": 1018,
+          "offline_mechanics_seconds": 11.973716497072019,
+          "offline_geometry_calls": 0,
+          "offline_geometry_seconds": 0.0
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "primary_combined_frontier": {
+      "checked_vqa": {
+        "delta": 0.01126622589196058,
+        "interval": [
+          -0.026856730515422166,
+          0.05024056438526302
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": 0.012996973767311237,
+        "interval": [
+          -0.04738887036348846,
+          0.07348429138764756
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": 0.0032104079789937456,
+        "interval": [
+          -0.0172201260864893,
+          0.024798207086055186
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.02659574468085102,
+        "interval": [
+          0.005319148936170248,
+          0.05319148936170204
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws": {
+        "delta": -12.5,
+        "interval": [
+          -14.585372340425533,
+          -10.404255319148936
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": -5.271276595744677,
+        "interval": [
+          -8.122340425531913,
+          -2.473271276595747
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": -2.3138297872340416,
+        "interval": [
+          -3.074468085106382,
+          -1.5690159574468094
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": -0.4948016888281812,
+        "interval": [
+          -0.9650533517137444,
+          -0.17501524086303802
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": -0.4103166181636082,
+        "interval": [
+          -1.3351783143061338,
+          0.4575514065928599
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": -0.2494825756700252,
+        "interval": [
+          -0.3684950388680778,
+          -0.13989120784835787
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": 0.07669461112227616,
+        "interval": [
+          0.03586083194429959,
+          0.1175495984439235
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": 0.06312166329080449,
+        "interval": [
+          0.02744884140358627,
+          0.09882639155603794
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    },
+    "width_by_policy_interaction_did": {
+      "checked_vqa": {
+        "delta": 0.010498407239867169,
+        "interval": [
+          -0.020154001313928003,
+          0.04133874150537986
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": 0.0014446374972392206,
+        "interval": [
+          -0.051397090656859136,
+          0.05506446579608998
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": -0.00549897844804087,
+        "interval": [
+          -0.01947220786613351,
+          0.008959754020411565
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws": {
+        "delta": 0.617021276595743,
+        "interval": [
+          -1.4148936170212743,
+          2.6063829787234027
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": 0.1702127659574444,
+        "interval": [
+          -2.5586436170212825,
+          2.872340425531913
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": 0.5744680851063837,
+        "interval": [
+          -0.08510638297872401,
+          1.2448138297872338
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": 0.3219060130278639,
+        "interval": [
+          0.013503790014332695,
+          0.7882592842820041
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": -0.5456356414966868,
+        "interval": [
+          -1.4205404528704042,
+          0.27873039390656545
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": -0.08035491779952486,
+        "interval": [
+          -0.19828963436886787,
+          0.03426142294135686
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": 0.029794146503369756,
+        "interval": [
+          -0.005933874324571376,
+          0.06553167487917891
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": 0.024655357866993577,
+        "interval": [
+          -0.010671426275099769,
+          0.05883475874659634
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    },
+    "width_effect_reference": {
+      "checked_vqa": {
+        "delta": -0.041392427519895136,
+        "interval": [
+          -0.06729832236702118,
+          -0.01612080344818833
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": -0.05217550347218225,
+        "interval": [
+          -0.08833101536558527,
+          -0.017694899815475913
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": -0.0071099379119721196,
+        "interval": [
+          -0.018485144868572372,
+          0.0036993715595057975
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws": {
+        "delta": -13.648936170212766,
+        "interval": [
+          -15.340425531914892,
+          -11.914893617021278
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": -4.441489361702125,
+        "interval": [
+          -6.665026595744682,
+          -2.1807180851063825
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": -1.8510638297872344,
+        "interval": [
+          -2.4361702127659566,
+          -1.2659574468085104
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": -0.5902648049876085,
+        "interval": [
+          -1.0509350208090487,
+          -0.3032579294689794
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": 0.4056638745602825,
+        "interval": [
+          -0.29647998303488976,
+          1.1306870744848796
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": 0.03480076664615961,
+        "interval": [
+          -0.06009920577542752,
+          0.13351828303760194
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": -0.018915632205691812,
+        "interval": [
+          -0.04605790095273777,
+          0.006733885200320731
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": -0.02280650415629426,
+        "interval": [
+          -0.0496163271587119,
+          0.00196396579754746
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    },
+    "width_effect_dpop": {
+      "checked_vqa": {
+        "delta": -0.030894020280027967,
+        "interval": [
+          -0.055008512963862846,
+          -0.00844796923697592
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": -0.05073086597494303,
+        "interval": [
+          -0.09419697022007933,
+          -0.012101643196111922
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": -0.01260891636001299,
+        "interval": [
+          -0.02314491082537688,
+          -0.00311406098920455
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws": {
+        "delta": -13.03191489361702,
+        "interval": [
+          -14.585372340425534,
+          -11.499999999999998
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": -4.2712765957446805,
+        "interval": [
+          -6.5,
+          -2.00531914893617
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": -1.2765957446808507,
+        "interval": [
+          -1.7819148936170208,
+          -0.787234042553191
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": -0.26835879195974455,
+        "interval": [
+          -0.3786379752123276,
+          -0.1615770753918736
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": -0.13997176693640423,
+        "interval": [
+          -0.7245129524118372,
+          0.44945049504619866
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": -0.04555415115336525,
+        "interval": [
+          -0.11942400820292774,
+          0.029869208704504536
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": 0.010878514297677944,
+        "interval": [
+          -0.013340258575000163,
+          0.03489876332827048
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": 0.0018488537106993164,
+        "interval": [
+          -0.020374567143984695,
+          0.022575373810396607
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    },
+    "policy_effect_w4r2": {
+      "checked_vqa": {
+        "delta": 0.052658653411855716,
+        "interval": [
+          0.016376996953213794,
+          0.09135667642899241
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": 0.06517247723949349,
+        "interval": [
+          0.01347234627198101,
+          0.11781324371408528
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": 0.010320345890965865,
+        "interval": [
+          -0.00957101394343089,
+          0.031583678905673804
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.02659574468085102,
+        "interval": [
+          0.005319148936170248,
+          0.05319148936170204
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws": {
+        "delta": 1.1489361702127656,
+        "interval": [
+          0.0425531914893611,
+          2.2872340425531927
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": -0.8297872340425521,
+        "interval": [
+          -3.1118351063829772,
+          1.4042553191489375
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": -0.46276595744680726,
+        "interval": [
+          -1.0692819148936177,
+          0.13829787234042448
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": 0.09546311615942726,
+        "interval": [
+          -0.0425777475758219,
+          0.23940193690193182
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": -0.8159804927238907,
+        "interval": [
+          -1.683443771620371,
+          -0.00048126328284864056
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": -0.2842833423161848,
+        "interval": [
+          -0.4148973001815926,
+          -0.16460283283460342
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": 0.09561024332796797,
+        "interval": [
+          0.052179751804265075,
+          0.14001402738666252
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": 0.08592816744709875,
+        "interval": [
+          0.04312456956588516,
+          0.12791167408350607
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    },
+    "policy_effect_w4": {
+      "checked_vqa": {
+        "delta": 0.04216024617198855,
+        "interval": [
+          0.01107022441425754,
+          0.07472332610539409
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_siglip": {
+        "delta": 0.06372783974225427,
+        "interval": [
+          0.0026646021646910966,
+          0.12421328758204661
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checked_dino": {
+        "delta": 0.015819324339006735,
+        "interval": [
+          -0.004780220307726818,
+          0.03781399756590735
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "all_prefix_pass": {
+        "delta": 0.02659574468085102,
+        "interval": [
+          0.005319148936170248,
+          0.05319148936170204
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "draws": {
+        "delta": 0.5319148936170208,
+        "interval": [
+          -1.829787234042552,
+          2.914893617021278
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements": {
+        "delta": -0.9999999999999964,
+        "interval": [
+          -3.8829787234042534,
+          1.9097074468085133
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks": {
+        "delta": -1.037234042553191,
+        "interval": [
+          -1.8085106382978715,
+          -0.2872340425531927
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "seconds": {
+        "delta": -0.22644289686843666,
+        "interval": [
+          -0.6919527971433667,
+          0.08896577790440839
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "placements_per_part": {
+        "delta": -0.270344851227204,
+        "interval": [
+          -1.1595087062413316,
+          0.5801491263455085
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "checks_per_part": {
+        "delta": -0.20392842451665993,
+        "interval": [
+          -0.3272588350470949,
+          -0.09078998907560674
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_overall_pass": {
+        "delta": 0.06581609682459821,
+        "interval": [
+          0.02948041870120941,
+          0.10233865185889347
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      },
+      "first_proposal_eq_pass": {
+        "delta": 0.06127280958010517,
+        "interval": [
+          0.029373225517345836,
+          0.09376420365385947
+        ],
+        "families": 94,
+        "valid_resamples": 10000
+      }
+    }
+  },
+  "verdict": {
+    "tier": 2,
+    "label": "Point-gate pass with inconclusive matched quality",
+    "vqa_margin": -0.01,
+    "stability_ok": true,
+    "costs_ok": true,
+    "cost_checks": {
+      "draws": true,
+      "placements": true,
+      "checks": true,
+      "seconds": true
+    },
+    "same_width_ok": true,
+    "point_ok": true,
+    "lower_bound_ok": false
+  },
+  "run_count": 752
+}
